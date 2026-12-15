@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Predavanja · Bor Dornik</title>
 <meta name="description" content="Predavanja Bora Dornika za šole, podjetja in dogodke.">
+<meta property="og:title" content="Predavanja · Bor Dornik">
+<meta property="og:description" content="Predavanja Bora Dornika za šole, podjetja in dogodke.">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/predavanja.css">
 </head>
-<body class="predavanja">
+<body class="cy predavanja">
 
 <header class="top">
   <a class="wm" href="../"><i></i>Bor Dornik</a>
@@ -27,24 +30,39 @@
 </header>
 
 <main>
-  <div class="tk-head"><h1>Pred&shy;avanja</h1><p>Teme, o katerih govorim na šolah, v podjetjih in na dogodkih. Povabite me.</p></div>
+  <section class="tk-hero">
+    <div>
+      <div class="kick"><span class="live">●</span> On air · MOD_06 · speaker</div>
+      <h1 class="h-xl">Pred<span class="a">avanja</span></h1>
+      <p class="sub">Teme, o katerih govorim na šolah, v podjetjih in na dogodkih. Povabite me.</p>
+      <div class="acts"><a class="btn" href="mailto:bor@bordornik.com?subject=Povabilo%20na%20predavanje">Povabite me</a></div>
+    </div>
+    <svg id="wave" viewBox="0 0 520 260" aria-hidden="true"></svg>
+  </section>
 
   <!-- TODO Bor: preveri in dopolni teme predavanj -->
-  <div class="talks">
-    <article class="talk"><div class="n">01</div><h2>Europe4Europe</h2><div class="who">Poletje po Evropi in kaj sem se naučil</div><div class="d">Šole · dogodki</div></article>
-    <article class="talk"><div class="n">02</div><h2>AI za mala podjetja</h2><div class="who">Kako en človek naredi video studio</div><div class="d">Podjetja</div></article>
-    <article class="talk"><div class="n">03</div><h2>Prodaja brez strahu</h2><div class="who">Prvi klic, prvi »ne«, prvi posel</div><div class="d">Mladi · ekipe</div></article>
-  </div>
+  <section class="sec">
+    <div class="sec-h"><small>// program</small><h2>Teme</h2></div>
+    <div class="talks">
+      <article class="talk cut"><div class="n">01</div><h3>Europe4Europe</h3><p>Poletje po Evropi in kaj sem se naučil.</p><span class="tag">Šole · dogodki</span></article>
+      <article class="talk cut"><div class="n">02</div><h3>AI za mala podjetja</h3><p>Kako en človek naredi video studio.</p><span class="tag">Podjetja</span></article>
+      <article class="talk cut"><div class="n">03</div><h3>Prodaja brez strahu</h3><p>Prvi klic, prvi »ne«, prvi posel.</p><span class="tag">Mladi · ekipe</span></article>
+      <article class="talk cut"><div class="n">04</div><h3>Od nule do odra</h3><p>Kitara, sistem in pogum za prvi nastop.</p><span class="tag">Šole · mladi</span></article>
+    </div>
+  </section>
 
-  <div class="tk-how">
-    <div><b>Za koga</b>Šole, fakultete, podjetja, mladinski centri in konference.</div>
-    <div><b>Kako dolgo</b>Od 30 minut do 90 minut, z vprašanji ali delavnico na koncu.</div>
-    <div><b>Kje</b>V živo po Sloveniji ali na spletu.</div>
-  </div>
+  <section class="sec">
+    <div class="grid3">
+      <div class="card cut"><div class="ix">// občinstvo</div><h3>Za koga</h3><p>Šole, fakultete, podjetja, mladinski centri in konference.</p></div>
+      <div class="card cut"><div class="ix">// trajanje</div><h3>Kako dolgo</h3><p>Od 30 do 90 minut, z vprašanji ali delavnico na koncu.</p></div>
+      <div class="card cut"><div class="ix">// lokacija</div><h3>Kje</h3><p>V živo po Sloveniji ali na spletu.</p></div>
+    </div>
+  </section>
 </main>
+<section class="band"><div class="in"><h2>Povabite me na predavanje</h2><a class="btn" href="mailto:bor@bordornik.com?subject=Povabilo%20na%20predavanje">bor@bordornik.com</a></div></section>
 
-<section class="tk-cta"><div class="in"><h2>Povabite me na predavanje</h2><a class="btn" href="mailto:bor@bordornik.com?subject=Povabilo%20na%20predavanje">bor@bordornik.com</a></div></section>
-<footer class="foot"><span>© 2026 Bor Dornik</span><a href="../">Domov</a></footer>
+<footer class="foot"><span>© 2026 Bor Dornik</span><a href="../">bordornik.com</a></footer>
+<script src="../js/predavanja.js"></script>
 <script src="../js/nav.js"></script>
 </body>
 </html>

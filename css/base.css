@@ -1,0 +1,104 @@
+/* bordornik.com — cyberpunk. Ostri, porezani robovi. Vsaka podstran ima svojo barvno kodo (--acc, --acc2, --bg). */
+:root{
+  --black:#0a0a0a;--ink:#000;--bordo:#6b0f1a;--shade:#3b060d;--red:#d0111f;
+  --white:#fff;--soft:#c9c2c3;--gold:#e0b12f;--ivory:#f4ecd8;
+  --cond:"Barlow Condensed",Bahnschrift,"Arial Narrow",sans-serif;
+  --sans:Barlow,"Segoe UI",sans-serif;
+  --tech:"Chakra Petch","Barlow Condensed",Bahnschrift,sans-serif;
+  --mono:"Share Tech Mono",Consolas,monospace;
+  --pad:48px;
+  --acc:var(--red);--acc2:var(--bordo);--bg:#070707;--panel:#0f0f0f;--on:#fff;--line:#222;
+}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:16px;line-height:1.5;background:var(--bg);color:var(--white);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video,svg{display:block;max-width:100%}
+::selection{background:var(--acc);color:var(--on)}
+
+/* mreža v ozadju */
+body.cy{background-color:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px}
+
+/* ---------- meni ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px var(--pad);max-width:1280px;margin:0 auto;position:relative;z-index:5}
+.wm{display:flex;align-items:center;gap:10px;font:700 21px/1 var(--tech);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.wm i{width:14px;height:14px;background:var(--acc);transform:rotate(45deg);display:block;flex:none}
+.top nav{display:flex;gap:24px;font:600 14px/1 var(--tech);letter-spacing:.06em;text-transform:uppercase}
+.top nav a{white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
+.top nav a::before{content:"/";color:var(--acc);margin-right:6px}
+.top nav a:hover{color:var(--acc)}
+.top nav a[aria-current]{color:var(--acc);border-color:var(--acc)}
+.menu-btn{display:none;align-items:center;gap:12px;background:none;border:2px solid var(--acc);color:inherit;font:700 14px/1 var(--tech);letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;cursor:pointer}
+.menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:18px;height:2px;background:currentColor;position:relative}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0}
+.menu-btn i::before{top:-6px}.menu-btn i::after{top:6px}
+.top.open .menu-btn i{background:transparent}
+.top.open .menu-btn i::before{top:0;transform:rotate(45deg)}
+.top.open .menu-btn i::after{top:0;transform:rotate(-45deg)}
+
+/* ---------- noga ---------- */
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:26px var(--pad);font:13px var(--mono);letter-spacing:.1em;text-transform:uppercase;max-width:1280px;margin:0 auto;color:var(--soft)}
+.foot a:hover{color:var(--acc)}
+
+/* ---------- skupni gradniki ---------- */
+.cut{clip-path:polygon(0 0,calc(100% - var(--c,22px)) 0,100% var(--c,22px),100% 100%,var(--c,22px) 100%,0 calc(100% - var(--c,22px)))}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.kick{font:14px var(--mono);color:var(--acc);letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.h-xl{font:800 italic clamp(76px,13vw,190px)/.84 var(--cond);text-transform:uppercase;letter-spacing:-.01em}
+.h-xl .a{color:var(--acc);text-shadow:7px 0 0 var(--acc2)}
+.lead{font:700 italic clamp(22px,2.4vw,30px)/1.2 var(--tech);margin:18px 0 12px}
+.sub{font-size:18px;color:var(--soft);max-width:560px}
+.btn{--c:12px;display:inline-block;font:700 15px/1 var(--tech);text-transform:uppercase;letter-spacing:.1em;padding:16px 26px;background:var(--acc);color:var(--on);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.btn:hover{background:var(--white);color:var(--black)}
+.btn.ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 2px var(--white)}
+.btn.ghost:hover{background:var(--white);color:var(--black)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.sec{max-width:1280px;margin:0 auto;padding:90px var(--pad) 0}
+.sec-h{display:flex;align-items:baseline;gap:18px;margin-bottom:34px;flex-wrap:wrap}
+.sec-h small{font:14px var(--mono);color:var(--acc);letter-spacing:.14em}
+.sec-h h2{font:800 italic clamp(38px,4.6vw,56px)/.95 var(--cond);text-transform:uppercase}
+.sec-h p{flex-basis:100%;color:var(--soft)}
+.frame{--c:24px;background:var(--acc);padding:2px}
+.frame>.in{--c:23px;background:var(--panel);padding:28px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{--c:20px;background:var(--panel);padding:26px;border-top:3px solid var(--acc)}
+.card .ix{font:13px var(--mono);color:var(--acc);letter-spacing:.14em}
+.card h3{font:700 26px/1.05 var(--tech);text-transform:uppercase;margin:8px 0 10px}
+.card p{color:var(--soft)}
+.dots{list-style:none}
+.dots li{padding-left:20px;position:relative;margin-bottom:7px;color:var(--soft)}
+.dots li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;background:var(--acc);transform:rotate(45deg)}
+.band{background:var(--acc);color:var(--on);margin-top:90px}
+.band .in{max-width:1280px;margin:0 auto;padding:40px var(--pad);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.band h2{font:800 italic clamp(36px,4.4vw,54px)/1 var(--cond);text-transform:uppercase}
+.band .btn{background:var(--black);color:var(--white)}
+.band .btn:hover{background:var(--white);color:var(--black)}
+.hatch{height:10px;background:repeating-linear-gradient(-55deg,var(--acc) 0 8px,transparent 8px 14px)}
+.ticker{overflow:hidden;background:var(--acc);color:var(--on);border-block:2px solid var(--white)}
+.ticker .tr{display:flex;width:max-content;font:700 italic 22px/1 var(--tech);text-transform:uppercase;padding:12px 0}
+.ticker span{padding:0 26px;white-space:nowrap}
+.ticker span::after{content:"//";margin-left:52px;font:18px var(--mono)}
+@media (prefers-reduced-motion:no-preference){
+  .ticker .tr{animation:tick 30s linear infinite}
+}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- manjši zasloni ---------- */
+@media (max-width:980px){
+  :root{--pad:22px}
+  .top{flex-wrap:wrap;gap:0}
+  .menu-btn{display:flex}
+  .top nav{display:none;width:100%;flex-direction:column;gap:0;margin-top:14px;border-top:2px solid var(--acc)}
+  .top.open nav{display:flex}
+  .top nav a{padding:14px 2px;border-bottom:1px solid #2a2a2a;font-size:17px}
+  .top nav a[aria-current]{border-color:#2a2a2a}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  .sec{padding-top:64px}
+}
+@media (min-width:600px) and (max-width:980px){.grid4{grid-template-columns:1fr 1fr}}
+.nf{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;text-align:center;padding:var(--pad)}
+.nf h1{font:800 italic 200px/.8 var(--cond);color:var(--acc);text-shadow:8px 0 0 var(--acc2)}
+.nf p{font:18px var(--mono);letter-spacing:.12em;text-transform:uppercase}

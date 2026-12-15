@@ -1,0 +1,26 @@
+/* Predavanja — neonsko cian na skoraj črni; zvočni val in »on air« */
+body.predavanja{--acc:#19E3FF;--acc2:#0a5a66;--bg:#04090b;--panel:#0a1316;--on:#001014;--line:#0b1518;--soft:#b5c7cb}
+.tk-hero{max-width:1280px;margin:0 auto;padding:60px var(--pad) 60px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.live{color:#ff2340;margin-right:6px}
+#wave{width:100%;height:auto}
+#wave .b{transform-box:fill-box;transform-origin:50% 50%}
+@media (prefers-reduced-motion:no-preference){
+  .live{animation:blink 1s steps(1) infinite}
+  #wave .b{animation:eq var(--t) ease-in-out infinite alternate;animation-delay:var(--d)}
+}
+@keyframes blink{50%{opacity:0}}
+@keyframes eq{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+.talks{display:flex;flex-direction:column;gap:12px}
+.talk{--c:20px;display:grid;grid-template-columns:110px 1fr 1fr 200px;gap:20px;align-items:center;background:var(--panel);padding:22px 28px;border-left:4px solid var(--acc)}
+.talk .n{font:800 italic 58px/1 var(--cond);color:var(--acc)}
+.talk h3{font:800 italic 34px/1 var(--cond);text-transform:uppercase}
+.talk p{color:var(--soft)}
+.talk .tag{justify-self:end;font:13px var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--acc);color:var(--acc);padding:8px 12px}
+.talk:hover{background:var(--acc2)}
+@media (max-width:980px){
+  .tk-hero{grid-template-columns:1fr}
+  .talk{grid-template-columns:60px 1fr;gap:6px 16px}
+  .talk p,.talk .tag{grid-column:2}
+  .talk .tag{justify-self:start;margin-top:6px}
+  .talk .n{font-size:40px}
+}

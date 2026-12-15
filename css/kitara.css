@@ -1,0 +1,37 @@
+/* Učenje kitare — jantarna in zlata (kot ucenjekitare.eu); strune nihajo, bonsaj je pot učenja */
+body.kitara{--acc:#FF9F1C;--acc2:#8a3b00;--bg:#0c0704;--panel:#160d06;--on:#160800;--line:#170f08;--soft:#d6c6b6}
+.gt-hero{position:relative;max-width:1280px;margin:0 auto;padding:60px var(--pad) 0}
+.gt-hero .h-xl{font-size:clamp(66px,10vw,150px)}
+.gt-hero .h-xl .a{display:block}
+#strings{width:100%;height:170px;margin-top:40px;cursor:pointer}
+#strings .s{transform-box:fill-box;transform-origin:50% 50%}
+#strings .s.on{animation:vib .09s linear 12 alternate}
+@keyframes vib{from{transform:scaleY(1)}to{transform:scaleY(-1)}}
+@media (prefers-reduced-motion:reduce){#strings .s.on{animation:none}}
+.stat b{display:block;font:800 italic 64px/1 var(--cond);color:var(--acc)}
+.stat p{margin-top:6px;font:600 16px var(--tech);text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.gt-path{display:grid;grid-template-columns:minmax(0,1.2fr) 1fr;gap:30px;align-items:center}
+#tree{width:100%;height:auto;aspect-ratio:1}
+#tree .node{cursor:pointer;outline:none}
+#tree .node:hover rect,#tree .node:focus rect,#tree .node.sel rect{stroke:#fff;stroke-width:3}
+.panel{min-height:300px}
+.panel .k{font:13px var(--mono);letter-spacing:.14em;color:var(--acc);text-transform:uppercase}
+.panel h3{font:800 italic 46px/.95 var(--cond);text-transform:uppercase;margin:10px 0 12px}
+.panel p{color:var(--soft)}
+.panel .meta{display:flex;gap:18px;margin:18px 0 22px;font:700 15px var(--tech);text-transform:uppercase}
+.panel .meta span{border-top:2px solid var(--acc);padding-top:6px}
+.card.bad{border-top-color:#6b4a2f}
+.card.bad .ix{color:#a88a6e}
+.card .dots b{color:var(--white)}
+.story{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+.story h2{font:800 italic clamp(38px,4.4vw,54px)/.95 var(--cond);text-transform:uppercase;margin-top:10px}
+.story p{color:var(--soft);margin-bottom:14px;font-size:17px}
+.story blockquote{border-left:4px solid var(--acc);padding:6px 0 6px 18px;font:700 italic 20px/1.35 var(--tech);color:var(--white)}
+.packs .pr{font:800 italic 46px/1 var(--cond);color:var(--acc);margin:4px 0 14px}
+.packs .pr small{font:600 15px var(--sans);font-style:normal;color:var(--soft)}
+.packs .hot{background:var(--acc2);border-top-color:var(--acc)}
+.packs .hot .ix{color:#ffd8a8}
+.packs .hot .dots li{color:#f5e2cf}
+.gt-info{display:flex;gap:40px;flex-wrap:wrap;margin-top:22px;font:15px var(--mono);letter-spacing:.08em;color:var(--soft);text-transform:uppercase}
+.gt-info b{color:var(--acc);font-weight:400;margin-right:8px}
+@media (max-width:980px){.gt-path,.story{grid-template-columns:1fr}}

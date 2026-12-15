@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zgodba · Bor Dornik</title>
 <meta name="description" content="Zgodba Bora Dornika: od korenin do krošnje.">
+<meta property="og:title" content="Zgodba · Bor Dornik">
+<meta property="og:description" content="Zgodba Bora Dornika: od korenin do krošnje.">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/zgodba.css">
 </head>
-<body class="zgodba greekfont">
+<body class="cy zgodba">
 
-<div class="meander m-dark"></div>
 <header class="top">
   <a class="wm" href="../"><i></i>Bor Dornik</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Meni</span><i aria-hidden="true"></i></button>
@@ -28,27 +30,28 @@
 </header>
 
 <main>
-  <div class="st-intro"><h1>Zgodba</h1><p>Vsako drevo začne pod zemljo.</p><span class="down" aria-hidden="true"></span></div>
-
+  <section class="zg-hero">
+    <div class="kick">// MOD_01 · izvorna koda</div>
+    <h1 class="h-xl">Zgo<span class="a">dba</span></h1>
+    <p class="lead">Vsako drevo začne pod zemljo.</p>
+    <p class="sub">Scrollaj navzdol in drevo bo raslo skupaj z zgodbo.</p>
+    <span class="down">▼ scroll</span>
+  </section>
   <div class="st-wrap" id="stwrap">
     <div class="st-tree"><svg id="utree" viewBox="0 0 600 900" aria-hidden="true"></svg></div>
     <div class="st-text">
-      <!-- TODO Bor: napiši svojo zgodbo v teh petih poglavjih -->
-      <section class="ch"><div class="n">I</div><div class="k">Korenine</div><h2>Od kod sem</h2><p>Otroštvo, kraj, družina. Kaj te je oblikovalo, preden je kdorkoli vedel zate.</p></section>
-      <section class="ch"><div class="n">II</div><div class="k">Deblo</div><h2>Kitara in šola</h2><p>Prvi akordi, prvi nastopi, prve ure, ki si jih dajal drugim.</p></section>
-      <section class="ch"><div class="n">III</div><div class="k">Veje</div><h2>Na pot</h2><p>Europe4Europe, prodaja na terenu, prvi »ne« in prvi posel.</p></section>
-      <section class="ch"><div class="n">IV</div><div class="k">Cvet</div><h2>Bordo Studio</h2><p>Animacije, predavanja in vse, kar je zraslo iz tega.</p></section>
-      <section class="ch"><div class="n">V</div><div class="k">Krošnja</div><h2>Kje sem danes</h2><p>Kaj gradiš zdaj in kam rasteš. Tu se drevo razpre.</p></section>
+      <!-- TODO Bor: dopolni poglavja svoje zgodbe -->
+      <section class="ch"><div class="frame cut"><div class="in cut"><div class="hd"><span>CH_01 // Korenine</span><b>01/05</b></div><h2>Od kod sem</h2><p>Ljubljana, družina in vse, kar me je oblikovalo, preden je kdorkoli vedel zame.</p></div></div></section>
+      <section class="ch"><div class="frame cut"><div class="in cut"><div class="hd"><span>CH_02 // Deblo</span><b>02/05</b></div><h2>Kitara iz nule</h2><p>Kitaro sem prvič prijel leta 2021, brez predznanja in brez glasbene družine. Prvi akord je bil katastrofa, a ravno to me je zasvojilo.</p></div></div></section>
+      <section class="ch"><div class="frame cut"><div class="in cut"><div class="hd"><span>CH_03 // Veje</span><b>03/05</b></div><h2>Na pot</h2><p>Europe4Europe, prodaja na terenu, prvi »ne« in prvi posel. Nastopi v centru Ljubljane, v Chocolariumu in na Brdu pri Kranju.</p></div></div></section>
+      <section class="ch"><div class="frame cut"><div class="in cut"><div class="hd"><span>CH_04 // Cvet</span><b>04/05</b></div><h2>Podjetja</h2><p>Bordo Studio za animacije, VseVen za odvoz, predavanja in učenci kitare. Vse je zraslo iz istega debla.</p></div></div></section>
+      <section class="ch"><div class="frame cut"><div class="in cut"><div class="hd"><span>CH_05 // Krošnja</span><b>05/05</b></div><h2>Kje sem danes</h2><p>Kaj gradim zdaj in kam rastem. Tu se drevo razpre.</p></div></div></section>
     </div>
   </div>
-
   <div class="st-end"><p>Zgodba se nadaljuje.</p><a class="btn" href="mailto:bor@bordornik.com">Piši mi</a></div>
 </main>
 
-<footer class="foot"><span>© 2026 Bor Dornik</span><a href="mailto:bor@bordornik.com">bor@bordornik.com</a></footer>
-<div class="meander m-dark"></div>
-
-<script src="../js/art.js"></script>
+<footer class="foot"><span>© 2026 Bor Dornik</span><a href="../">bordornik.com</a></footer>
 <script src="../js/zgodba.js"></script>
 <script src="../js/nav.js"></script>
 </body>

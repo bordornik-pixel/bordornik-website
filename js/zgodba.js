@@ -1,44 +1,53 @@
-// Zgodba: drevo na glavo. Korenine zgoraj, med branjem raste navzdol, na koncu se odpre krošnja.
+// Zgodba: drevo kot vezje, na glavo. Korenine zgoraj, med branjem raste navzdol,
+// na koncu se odpre krošnja iz čipov. Ko je veja zrasla, po njej tečejo impulzi.
 (() => {
   const svg = document.getElementById('utree'), wrap = document.getElementById('stwrap');
-  const g = (d, w, a, b) => `<path class="grow" pathLength="1" d="${d}" stroke-width="${w}" data-a="${a}" data-b="${b}"/>`;
-  const pad = (x, y, w, a, b) => `<g class="pop" data-a="${a}" data-b="${b}"><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.36}" fill="${C.b}"/><ellipse cx="${x-w*.12}" cy="${y+8}" rx="${w*.78}" ry="${w*.26}" fill="${C.r}"/><ellipse cx="${x+w*.38}" cy="${y+14}" rx="${w*.42}" ry="${w*.18}" fill="${C.r}"/></g>`;
-  const dia = (x, y, s, a, b, c = C.g) => `<g class="pop" data-a="${a}" data-b="${b}"><rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}" fill="${c}" transform="rotate(45 ${x} ${y})"/></g>`;
+  const R = '#ff2a3a', B = '#6b0f1a', W = '#fff';
+  const g = (d, w, a, b, red) =>
+    `<path class="grow${red ? ' red' : ''}" pathLength="1" d="${d}" stroke-width="${w}" data-a="${a}" data-b="${b}"/>` +
+    `<path class="pulse" pathLength="1" d="${d}" data-p="${b}" style="animation-delay:${(a * 7) % 2.4}s"/>`;
+  const chip = (x, y, w, h, a, b, fill) => {
+    const c = Math.min(12, h / 3);
+    let pins = '';
+    for (let px = x + 10; px < x + w - 8; px += 12) pins += `<rect x="${px}" y="${y + h}" width="4" height="8" fill="${W}"/>`;
+    return `<g class="pop" data-a="${a}" data-b="${b}"><polygon points="${x},${y} ${x + w - c},${y} ${x + w},${y + c} ${x + w},${y + h} ${x + c},${y + h} ${x},${y + h - c}" fill="${fill}"/>${pins}<rect x="${x + 8}" y="${y + 8}" width="${w * .4}" height="4" fill="${W}" opacity=".8"/></g>`;
+  };
+  const node = (x, y, s, a, b, c = W) => `<g class="pop" data-a="${a}" data-b="${b}"><rect x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" fill="${c}"/></g>`;
   let v = '';
-  seed = 21; v += stars(70, 600, 160);
-  // korenine
-  v += g('M300 170C300 120 260 90 200 60C170 45 150 20 140 0', 8, 0, .1)
-     + g('M300 170C310 110 360 90 420 70C460 55 480 30 490 5', 7, 0, .1)
-     + g('M300 170C296 120 300 70 310 10', 5, 0, .1)
-     + g('M250 100C220 100 180 110 120 100', 3, .02, .12)
-     + g('M380 85C420 100 470 100 540 90', 3, .02, .12)
-     + g('M200 60C190 40 200 20 215 0', 2, .04, .12);
+  // korenine (zgoraj, kot sledi na tiskanini)
+  v += g('M300 166V120L250 70V0', 6, 0, .1) + g('M300 166V130L360 70H430L470 30V0', 6, 0, .1)
+     + g('M300 150H200L160 110H80', 3, .02, .12, 1) + g('M300 140H390L420 110H540', 3, .02, .12, 1)
+     + g('M250 70H210L190 50V16', 2, .04, .12) + g('M430 70V40', 2, .05, .12);
+  v += node(80, 110, 10, .1, .12, R) + node(540, 110, 10, .1, .12, R) + node(190, 16, 8, .1, .12) + node(430, 40, 8, .1, .12);
   // zemlja
-  v += `<rect x="40" y="166" width="520" height="12" fill="${C.r}"/><rect x="40" y="178" width="520" height="5" fill="${C.b}"/>`;
-  // deblo
-  v += g('M300 183C290 260 320 320 300 400', 26, .1, .32) + g('M300 400C282 470 318 520 300 600', 22, .3, .52);
+  v += `<rect x="40" y="166" width="520" height="10" fill="${R}"/><rect x="40" y="180" width="520" height="4" fill="${B}"/>`;
+  // deblo: glavno vodilo z dvema vzporednima linijama
+  v += g('M300 184V300L320 320V420L300 440V600', 14, .1, .52)
+     + g('M280 184V300L300 320V420L280 440V600', 3, .12, .52, 1) + g('M320 184V300L340 320V420L320 440V600', 3, .12, .52, 1);
   // veje
-  v += g('M300 470C250 500 200 520 140 600', 12, .45, .62) + g('M300 520C350 550 410 570 460 640', 12, .5, .67)
-     + g('M300 598C270 650 240 690 210 740', 9, .58, .76) + g('M300 598C330 650 360 700 400 750', 9, .6, .78)
-     + g('M140 600C120 630 100 660 90 700', 5, .6, .76) + g('M460 640C490 670 510 700 515 740', 5, .64, .8);
+  v += g('M300 470H230L170 530V600', 8, .45, .62) + g('M300 520H370L430 580V640', 8, .5, .67)
+     + g('M300 600L240 660V700', 6, .58, .74) + g('M300 600L360 660V720', 6, .6, .76)
+     + g('M170 600L120 650V676', 4, .6, .74, 1) + g('M430 640L490 700V712', 4, .64, .78, 1);
   // poglavja na deblu
-  v += dia(300, 260, 18, .2, .24) + dia(300, 420, 18, .38, .42) + dia(300, 560, 18, .56, .6);
-  // krošnja
-  v += pad(120, 700, 100, .76, .86) + pad(480, 735, 100, .78, .88) + pad(215, 770, 92, .8, .9) + pad(400, 790, 96, .82, .92) + pad(300, 820, 150, .84, .95);
-  [[150,740],[260,800],[350,860],[450,770],[90,720],[520,760],[300,880]].forEach(([x, y], i) => v += dia(x, y, 14, .9 + i*.012, .94 + i*.012));
+  v += node(300, 250, 16, .2, .24, R) + node(310, 380, 16, .36, .4, R) + node(300, 540, 16, .5, .54, R);
+  // krošnja iz čipov
+  v += chip(70, 676, 110, 56, .76, .86, R) + chip(430, 712, 120, 60, .78, .88, B) + chip(185, 700, 110, 54, .8, .9, B)
+     + chip(310, 720, 120, 58, .82, .92, R) + chip(200, 790, 220, 74, .86, .96, R) + chip(440, 800, 110, 48, .9, .98, B);
+  [[120, 760], [250, 878], [470, 870], [60, 750], [540, 790]].forEach(([x, y], i) => v += node(x, y, 8, .92 + i * .015, .96 + i * .01));
   svg.innerHTML = v;
 
-  const els = [...svg.querySelectorAll('[data-a]')];
+  const els = [...svg.querySelectorAll('[data-a]')], pulses = [...svg.querySelectorAll('.pulse')];
   const cl = x => Math.max(0, Math.min(1, x));
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const upd = () => {
     const r = wrap.getBoundingClientRect();
-    const p = still ? 1 : cl((innerHeight * .55 - r.top) / (r.height - innerHeight * .35));
+    const p = still ? 1 : cl((innerHeight * .55 - r.top) / (r.height - innerHeight * .9));
     els.forEach(e => {
       const a = +e.dataset.a, b = +e.dataset.b, t = cl((p - a) / ((b - a) || 1e-3));
       if (e.classList.contains('grow')) e.style.strokeDashoffset = 1 - t;
       else e.style.transform = `scale(${t})`;
     });
+    pulses.forEach(e => { e.style.opacity = p >= +e.dataset.p ? .9 : 0; });
   };
   addEventListener('scroll', upd, { passive: true });
   addEventListener('resize', upd);

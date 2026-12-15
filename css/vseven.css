@@ -1,0 +1,32 @@
+/* VseVen — barve z vseven.si: črnilo #111312, limeta #BAFF1F, turkizna #33CCCD */
+body.vseven{--acc:#BAFF1F;--acc2:#33CCCD;--bg:#111312;--panel:#1F2423;--on:#111312;--line:#171a19;--soft:#A9B5B5}
+.vv-hero{max-width:1280px;margin:0 auto;padding:60px var(--pad) 70px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.vv-hero .h-xl .a{text-shadow:7px 0 0 var(--acc2)}
+.lime{color:var(--acc);font-style:inherit}.teal{color:var(--acc2);font-style:inherit}
+.vv-anim{width:100%;height:auto}
+.vv-anim .it{transform:translateX(-120px)}
+@media (prefers-reduced-motion:no-preference){
+  .vv-anim .it{animation:out 8s linear infinite}
+  .vv-anim .i2{animation-delay:-2s}.vv-anim .i3{animation-delay:-4s}.vv-anim .i4{animation-delay:-6s}
+  .vv-anim .chev path{animation:chev 1.2s steps(1) infinite}
+  .vv-anim .chev path:nth-child(2){animation-delay:.2s}.vv-anim .chev path:nth-child(3){animation-delay:.4s}
+}
+@keyframes out{0%{transform:translateX(110px)}86%{transform:translateX(410px);opacity:1}92%,100%{transform:translateX(440px);opacity:0}}
+@keyframes chev{0%{opacity:.2}30%{opacity:1}60%{opacity:.2}}
+.vv-anim .door{position:relative}
+.vv-two{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+.vv-steps{list-style:none}
+.vv-steps li{display:flex;gap:20px;border-top:2px solid #2a302f;padding:18px 0}
+.vv-steps b{font:800 italic 48px/1 var(--cond);color:var(--acc);min-width:64px}
+.vv-steps h3{font:700 22px/1.1 var(--tech);text-transform:uppercase;margin-bottom:4px}
+.vv-steps p{color:var(--soft)}
+.vv-order .hd{font:13px var(--mono);color:var(--acc2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.vv-order .row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #2a302f;color:var(--soft)}
+.vv-order .row span:last-child{font:700 18px var(--cond);color:var(--white)}
+.vv-order .sum{border-bottom:0;padding-top:14px}
+.vv-order .sum span{font:800 italic 28px var(--cond)!important;color:var(--white)!important;text-transform:uppercase}
+.vv-order .sum span:last-child{color:var(--acc)!important}
+.vv-order p{font-size:14px;color:var(--soft);margin-top:8px}
+.card{border-top-color:var(--acc2)}
+.card .ix{color:var(--acc2)}
+@media (max-width:980px){.vv-hero,.vv-two{grid-template-columns:1fr}}
