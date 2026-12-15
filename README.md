@@ -6,7 +6,7 @@ Osebna spletna stran Bora Dornika. Čist HTML, CSS in JavaScript, brez ogrodja i
 
 | Pot | Vsebina | Slog |
 |---|---|---|
-| `/` | Bor Dornik, kratko o meni | temen plakat |
+| `/` | Bor Dornik, kratko o meni | cyberpunk |
 | `/zgodba/` | zgodba z drevesom na glavo, ki raste med branjem | grški, temen |
 | `/predavanja/` | teme predavanj | rdeč plakat |
 | `/studio/` | Bordo Studio, cenik in primeri | vesolje |
