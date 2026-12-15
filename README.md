@@ -6,7 +6,7 @@ Osebna spletna stran Bora Dornika. Čist HTML, CSS in JavaScript, brez ogrodja i
 
 | Pot | Vsebina | Slog |
 |---|---|---|
-| `/` | Bor Dornik, kratko o meni | grški, filozofski |
+| `/` | Bor Dornik, kratko o meni | temen plakat |
 | `/zgodba/` | zgodba z drevesom na glavo, ki raste med branjem | grški, temen |
 | `/predavanja/` | teme predavanj | rdeč plakat |
 | `/studio/` | Bordo Studio, cenik in primeri | vesolje |
@@ -17,7 +17,7 @@ Osebna spletna stran Bora Dornika. Čist HTML, CSS in JavaScript, brez ogrodja i
 
 Iskanje `TODO Bor` v datotekah pokaže vsa mesta za tvoje besedilo.
 
-- `img/bor.jpg`: tvoja slika za domačo stran (pokončna, približno 3 : 4, prikaže se črno-belo).
+- `img/bor.jpg`: tvoja slika za domačo stran (pokončna, približno 3 : 4, prikaže se v bordo duotonu).
 - Besedilo o sebi in citat (`index.html`), poglavja zgodbe (`zgodba/index.html`), teme predavanj, besedilo za prodajo, način dela in cene ur kitare.
 
 ## Lokalni predogled
