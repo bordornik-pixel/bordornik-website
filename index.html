@@ -17,12 +17,14 @@
 
 <header class="top">
   <a class="wm" href="./"><i></i>Bor Dornik</a>
-  <nav aria-label="Glavni meni">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Meni</span><i aria-hidden="true"></i></button>
+  <nav id="menu" aria-label="Glavni meni">
     <a href="zgodba/">Zgodba</a>
-    <a href="predavanja/">Predavanja</a>
+    <a href="vseven/">VseVen</a>
     <a href="studio/">Bordo Studio</a>
     <a href="prodaja/">Pospeševanje prodaje</a>
     <a href="kitara/">Učenje kitare</a>
+    <a href="predavanja/">Predavanja</a>
   </nav>
 </header>
 
@@ -70,7 +72,7 @@
     </div>
 
     <div class="tag">
-      <div class="k">&gt; founder / AI strokovnjak / full cycle salesman / guitarist<span class="cursor">_</span></div>
+      <div class="k">&gt; founder / speaker / AI specialist / full cycle salesman<span class="cursor">_</span></div>
       <!-- TODO Bor: en stavek o sebi -->
       <p>Kratek stavek o tem, kdo si in kaj te žene. Vse ostalo je spodaj.</p>
       <div class="cta"><a class="cut" href="zgodba/">Preberi zgodbo</a><a class="cut alt" href="mailto:bor@bordornik.com">bor@bordornik.com</a></div>
@@ -78,32 +80,34 @@
   </section>
 
   <nav class="strip" aria-label="Področja"><div class="in">
-    <a href="zgodba/">Zgodba</a><a href="predavanja/">Predavanja</a><a href="studio/">Bordo Studio</a><a href="prodaja/">Pospeševanje prodaje</a><a href="kitara/">Učenje kitare</a>
+    <a href="zgodba/">Zgodba</a><a href="vseven/">VseVen</a><a href="studio/">Bordo Studio</a><a href="prodaja/">Pospeševanje prodaje</a><a href="kitara/">Učenje kitare</a><a href="predavanja/">Predavanja</a>
   </div></nav>
 
   <section class="about">
     <div class="panel-c cut"><div class="inner cut">
-      <div class="hd"><span><i></i>// O_MENI</span><b>DATOTEKA 01/05</b></div>
-      <h2>O meni.<br><em>Bor</em><br>v petih<br>barvah.</h2>
+      <div class="hd"><span><i></i>// O_MENI</span><b>DATOTEKA 01/06</b></div>
+      <h2>O meni.<br><em>Bor</em><br>v šestih<br>barvah.</h2>
       <!-- TODO Bor: tvoje besedilo o sebi -->
       <div class="txt">
         <p>Tu pride tvoje besedilo o sebi: od kod si, kaj počneš in zakaj. Dva stolpca kot v reviji, prva črka velika in rdeča.</p>
         <p>Drugi odstavek: pot, izkušnje, Europe4Europe, kitara, prodaja, animacije.</p>
-        <p>Tretji odstavek: kaj iščeš zdaj in kako te ljudje najdejo. Spodaj je pet modulov, vsak vodi na svojo podstran.</p>
+        <p>Tretji odstavek: kaj iščeš zdaj in kako te ljudje najdejo. Spodaj je šest modulov, vsak vodi na svojo podstran.</p>
       </div>
     </div></div>
   </section>
 
   <section class="tiles">
     <a class="tile cut t0" href="zgodba/"><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="40" y="60" width="120" height="8" fill="#d0111f"/><path d="M100 68V170M100 120L60 160M100 140L140 175M100 60L70 20M100 60L135 25" stroke="#f4ecd8" stroke-width="6" fill="none"/><rect x="94" y="104" width="12" height="12" fill="#d0111f" transform="rotate(45 100 110)"/></svg><div><div class="lab">MOD_01</div><div class="n">01</div></div><div><h3>Zgodba</h3><p>Od korenin do krošnje.</p></div></a>
-    <a class="tile cut t1" href="predavanja/"><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="40" y="40" width="120" height="14" fill="#000"/><rect x="40" y="70" width="80" height="14" fill="#000"/><rect x="40" y="100" width="100" height="14" fill="#fff"/></svg><div><div class="lab">MOD_02</div><div class="n">02</div></div><div><h3>Predavanja</h3><p>Teme, termini, povabila.</p></div></a>
+    <a class="tile cut t5" href="vseven/"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M40 60H120V150H40Z" fill="none" stroke="#fff" stroke-width="6"/><path d="M90 105H170M145 80L170 105L145 130" stroke="#d0111f" stroke-width="10" fill="none"/></svg><div><div class="lab">MOD_02</div><div class="n">02</div></div><div><h3>VseVen</h3><p>Novi projekt. Več kmalu.</p></div></a>
     <a class="tile cut t2" href="studio/"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="110" cy="90" r="50" fill="#d0111f"/><ellipse cx="110" cy="90" rx="90" ry="18" fill="none" stroke="#fff" stroke-width="4" transform="rotate(-18 110 90)"/></svg><div><div class="lab">MOD_03</div><div class="n">03</div></div><div><h3>Bordo Studio</h3><p>Animirani reelsi za podjetja.</p></div></a>
     <a class="tile cut t3" href="prodaja/"><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="40" y="130" width="24" height="40" fill="#000"/><rect x="76" y="100" width="24" height="70" fill="#000"/><rect x="112" y="64" width="24" height="106" fill="#000"/><rect x="148" y="24" width="24" height="146" fill="#d0111f"/></svg><div><div class="lab">MOD_04</div><div class="n">04</div></div><div><h3>Pospeševanje prodaje</h3><p>Prodajni zastopnik za vaše izdelke.</p></div></a>
     <a class="tile cut t4" href="kitara/"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="110" cy="80" r="62" fill="#3b060d"/><path d="M110 170C104 140 120 120 108 96" stroke="#f4ecd8" stroke-width="8" fill="none"/><ellipse cx="86" cy="96" rx="34" ry="12" fill="#6b0f1a"/><ellipse cx="128" cy="72" rx="30" ry="11" fill="#d0111f"/><rect x="104" y="44" width="12" height="12" fill="#fff" transform="rotate(45 110 50)"/></svg><div><div class="lab">MOD_05</div><div class="n">05</div></div><div><h3>Učenje kitare</h3><p>Pot od prvega akorda do svoje pesmi.</p></div></a>
+    <a class="tile cut t1" href="predavanja/"><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="40" y="40" width="120" height="14" fill="#000"/><rect x="40" y="70" width="80" height="14" fill="#000"/><rect x="40" y="100" width="100" height="14" fill="#fff"/></svg><div><div class="lab">MOD_06</div><div class="n">06</div></div><div><h3>Predavanja</h3><p>Teme, termini, povabila.</p></div></a>
   </section>
 </main>
 
 <footer class="foot"><span>© 2026 Bor Dornik // vse pravice pridržane</span><a href="mailto:bor@bordornik.com">bor@bordornik.com</a></footer>
 <script src="js/home.js"></script>
+<script src="js/nav.js"></script>
 </body>
 </html>
