@@ -69,3 +69,24 @@ body.studio{--acc:#ff2340;--acc2:var(--bordo);--bg:#000;--line:#0c0c0c;--panel:#
   .sd-head svg.art{opacity:.35}
   .band .r{align-items:flex-start}
 }
+/* podmeni in podstrani */
+.subnav{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;margin-bottom:10px}
+.subnav a{font:700 15px var(--tech);text-transform:uppercase;letter-spacing:.1em;padding:10px 18px;border:1px solid #3a0a12;color:var(--soft)}
+.subnav a[aria-current]{background:var(--acc);border-color:var(--acc);color:#fff}
+.subnav a:hover{border-color:var(--acc);color:#fff}
+.sd-head.sm{min-height:480px}
+.plans.web{margin-top:0}
+.plan .dots{margin-top:18px}
+.plan.hot .dots li{color:#f1dfe1}
+.plan.hot .dots li::before{background:#fff}
+.more{margin-top:28px}
+.sites{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.site{--c:24px;display:flex;flex-direction:column;background:var(--acc2);padding:2px}
+.site img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block}
+.site .meta{flex:1;display:flex;flex-direction:column;gap:8px;padding:20px 22px;background:var(--panel)}
+.site .tag{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.site h3{font:800 italic 34px/1 var(--cond);text-transform:uppercase}
+.site p{color:var(--soft)}
+.site .go{margin-top:auto;font:14px var(--mono);letter-spacing:.08em}
+.site:hover .go{color:var(--acc)}
+@media (max-width:980px){.sites{grid-template-columns:1fr}.sd-head.sm{min-height:0}}

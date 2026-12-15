@@ -15,7 +15,8 @@
     + `<g transform="rotate(-18 ${x} ${y})">${ring(false)}${planet(x, y, r, C.b, C.s, band(-92,13)+band(-44,24)+band(48,10)+band(88,20))}${ring(true)}</g>`
     + `<g fill="none" stroke="#ff2340" stroke-width="2"><path d="M820 70h-30v30"/><path d="M1180 70h30v30"/><path d="M820 450h-30v-30"/><path d="M1180 450h30v-30"/></g>`;
 
-  document.getElementById('moon').innerHTML = planet(36, 36, 29, '#fff', '#b9a9ac',
+  const moon = document.getElementById('moon');
+  if (moon) moon.innerHTML = planet(36, 36, 29, '#fff', '#b9a9ac',
     '<circle cx="27" cy="27" r="6" fill="#b9a9ac"/><circle cx="41" cy="42" r="4" fill="#b9a9ac"/><circle cx="22" cy="46" r="3" fill="#b9a9ac"/>');
 
   // paketi: lune krožijo

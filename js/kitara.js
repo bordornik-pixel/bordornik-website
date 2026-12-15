@@ -27,7 +27,7 @@
 
   /* ---------- bonsaj: pot učenja ---------- */
   const steps = [
-    { id: 'root',  x: 320, y: 560, k: 'Korenine · začetek',     t: 'Testna ura',   p: 'Spoznava se brez obveznosti. Spoznamo tvoje cilje, prikažem sistem učenja in preizkusiš prva dva akorda.', m: ['45 minut', 'Brezplačno'] },
+    { id: 'root',  x: 320, y: 560, k: 'Korenine · začetek',     t: 'Testna ura',   p: 'Spoznavna ura brez obveznosti. Spoznamo tvoje cilje, prikažem sistem učenja in preizkusiš prva dva akorda.', m: ['45 minut', 'Brezplačno'] },
     { id: 'trunk', x: 316, y: 430, k: 'Deblo · 1. mesec',        t: 'Prvi akordi',  p: 'Obvladaš osnovne akorde in pravilno držo. Začneš čutiti ritem.', m: ['4 ure', '1 mesec'] },
     { id: 'l1',    x: 150, y: 352, k: 'Leva veja · 3 meseci',    t: 'Prva pesem',   p: 'Samozavestno zaigraš komad na pikniku ali pred prijatelji.', m: ['12 ur', '3 meseci'] },
     { id: 'r1',    x: 486, y: 290, k: 'Desna veja · 6 mesecev',  t: 'Repertoar',    p: 'Imaš nabor več pesmi. Menjave akordov so tekoče.', m: ['Več pesmi', '6 mesecev'] },
