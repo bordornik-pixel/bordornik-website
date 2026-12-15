@@ -102,3 +102,4 @@ body.cy{background-color:var(--bg);background-image:linear-gradient(var(--line) 
 .nf{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;text-align:center;padding:var(--pad)}
 .nf h1{font:800 italic 200px/.8 var(--cond);color:var(--acc);text-shadow:8px 0 0 var(--acc2)}
 .nf p{font:18px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.foot .fl{display:flex;gap:22px;flex-wrap:wrap}
