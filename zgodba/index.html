@@ -31,24 +31,68 @@
 
 <main>
   <section class="zg-hero">
-    <div class="kick">// MOD_01 · izvorna koda</div>
-    <h1 class="h-xl">Zgo<span class="a">dba</span></h1>
-    <p class="lead">Vsako drevo začne pod zemljo.</p>
-    <p class="sub">Scrollaj navzdol in drevo bo raslo skupaj z zgodbo.</p>
+    <div class="kick">// MOD_01 · sistemski dnevnik</div>
+    <h1 class="h-xl"><span class="dec" data-text="Zgo">Zgo</span><span class="a dec" data-text="dba">dba</span></h1>
+    <p class="lead">Vsak sistem se začne z eno vrstico kode.</p>
+    <p class="sub">Scrollaj navzdol in vezje se bo razvijalo skupaj z zgodbo.</p>
     <span class="down">▼ scroll</span>
   </section>
-  <div class="st-wrap" id="stwrap">
-    <div class="st-tree"><svg id="utree" viewBox="0 0 600 900" aria-hidden="true"></svg></div>
-    <div class="st-text">
-      <!-- TODO Bor: dopolni poglavja svoje zgodbe -->
-      <section class="ch"><div class="frame cut"><div class="in cut"><div class="hd"><span>CH_01 // Korenine</span><b>01/05</b></div><h2>Od kod sem</h2><p>Ljubljana, družina in vse, kar me je oblikovalo, preden je kdorkoli vedel zame.</p></div></div></section>
-      <section class="ch"><div class="frame cut"><div class="in cut"><div class="hd"><span>CH_02 // Deblo</span><b>02/05</b></div><h2>Kitara iz nule</h2><p>Kitaro sem prvič prijel leta 2021, brez predznanja in brez glasbene družine. Prvi akord je bil katastrofa, a ravno to me je zasvojilo.</p></div></div></section>
-      <section class="ch"><div class="frame cut"><div class="in cut"><div class="hd"><span>CH_03 // Veje</span><b>03/05</b></div><h2>Na pot</h2><p>Europe4Europe, prodaja na terenu, prvi »ne« in prvi posel. Nastopi v centru Ljubljane, v Chocolariumu in na Brdu pri Kranju.</p></div></div></section>
-      <section class="ch"><div class="frame cut"><div class="in cut"><div class="hd"><span>CH_04 // Cvet</span><b>04/05</b></div><h2>Podjetja</h2><p>Bordo Studio za animacije, VseVen za odvoz, predavanja in učenci kitare. Vse je zraslo iz istega debla.</p></div></div></section>
-      <section class="ch"><div class="frame cut"><div class="in cut"><div class="hd"><span>CH_05 // Krošnja</span><b>05/05</b></div><h2>Kje sem danes</h2><p>Kaj gradim zdaj in kam rastem. Tu se drevo razpre.</p></div></div></section>
+
+  <section class="zlog" id="zlog">
+    <svg class="trace" id="trace" aria-hidden="true"></svg>
+    <ol class="log">
+      <li><span class="t">[2024]</span><b class="dec">BOOT</b><p>Prvi letnik Gimnazije Bežigrad z odličnim uspehom. Nadaljeval sem na Škofijski klasični gimnaziji, zdaj sem maturant.</p></li>
+      <li><span class="t">[2025]</span><b class="dec">CONTENT.INIT</b><p>Odločil sem se za spremembo. Upogumil sem se in začel objavljati kratke vsebine na TikToku in Instagramu za našo družinsko blagovno znamko Fingerdisc. Sestavil sem majhno ekipo, s katero smo uspešno posneli nekaj videov.</p></li>
+      <li class="err"><span class="t">[2025]</span><b class="dec">APP.CRASH</b><p>Prvič sem se srečal z ustvarjanjem aplikacij in spletnih strani. Delal sem Doogy.eu, aplikacijo, kjer bi lastniki psov našli nove prijatelje. Brez programerskega znanja, z AI, ki še ni bil tako napreden, in brez pojma, kako aplikacijo prodati uporabnikom, sem se ustavil. Znanje sem prenesel na svojo spletno stran za učenje kitare.</p></li>
+      <li><span class="t">[2025]</span><b class="dec">INTERACT.JOIN</b><p>Včlanil sem se v dobrodelni Interact klub Ljubljana 25.</p></li>
+      <li class="key"><span class="t">[PATCH]</span><b class="dec">LEKCIJA</b><p>Vseeno je, kaj delaš, če tega ne znaš predstaviti tako, da ljudje kupijo. Zato sem se ob prvi priložnosti spustil v prodajo.</p></li>
+      <li><span class="t">[SALES]</span><b class="dec">TEREN.EXE</b><p>Nekaj mesecev sem bil zavarovalni posrednik pri Harvest Hub. Videl sem, da se dejansko da in da obstajajo uspešni ljudje, za katere nihče ne ve. Potem sem zbiral podpise za AED društvo. Na Šmarni gori sem vsakih deset sekund ustavil pohodnika in tisti dan ni bilo nikogar, ki ne bi govoril z mano.</p></li>
+      <li><span class="t">[SALES]</span><b class="dec">KLIC.EXE</b><p>Ko sem premagal strah pred pristopom, je bil naslednji cilj klicanje. Za medijsko mrežo Adriainfo sem delal B2B prodajo, pri zastopništvu Telemacha pa so me razglasili za najboljšega debitanta.</p></li>
+      <li><span class="t">[07.2026]</span><b class="dec">E4E.LINK</b><p>Slovenijo sem zastopal v Rotaryjevem programu Europe4Europe: 18 dni, 23 mladih iz vse Evrope in šest držav, od Comskega jezera do Luksemburga. Razprava v Evropskem parlamentu, Evropska investicijska banka, inovacijsko okrožje Kilometro Rosso, Audi in nekdanji Natov štab. V Franciji sem Slovenijo predstavil pred svojim največjim občinstvom do takrat.</p></li>
+      <li class="key"><span class="t">[PATCH]</span><b class="dec">LEKCIJA.EU</b><p>Evropa ne stoji samo na pogodbah, ampak na prijateljstvih. Domov sem prišel s prijateljem v vsaki evropski državi in rotarijci, ki so mi pripravljeni pomagati.</p></li>
+      <li><span class="t">[2026]</span><b class="dec">SPEAKER.INIT</b><p>Na Brdu pri Kranju sem izvedel svoje prvo predavanje: <a href="../predavanja/">Evropa – pogled s strehe</a>. Vtise s poti sem povezal z analizo, kje je danes šest ustanovnih članic EU in kako Slovenija napreduje v primerjavi z državami, ki so se Uniji pridružile hkrati z njo. Hvala Rotary klubu Kranj za vso podporo.</p></li>
+      <li class="now"><span class="t">[NOW]</span><b class="dec">BUILD</b><p>Zdaj gradim svoje. <a href="../vseven/">VseVen</a> je podjetje za odvoz starega pohištva in kosovnih odpadkov, s svojim logističnim sistemom in eno najboljših spletnih strani za to storitev v Sloveniji. Ob objavah za družbena omrežja sem se bolje spoznal s Claude AI in v nekaj neprespanih nočeh obvladal izdelavo spletnih strani in animiranih videov. Tako je nastal <a href="../studio/">Bordo Studio</a>: animirani videi in spletne strani, ki jih lahko ureja kdorkoli.</p></li>
+    </ol>
+  </section>
+
+  <section class="loadout">
+    <div class="mod">
+      <div class="mh">// JEZIKI</div>
+      <ul class="bars">
+        <li><span>Angleščina</span><i style="--v:95%"></i><em>tekoče</em></li>
+        <li><span>Hrvaščina</span><i style="--v:65%"></i></li>
+        <li><span>Nemščina</span><i style="--v:50%"></i></li>
+        <li><span>Latinščina</span><i style="--v:50%"></i></li>
+        <li class="load"><span>Kitajščina</span><i style="--v:22%"></i><em>HSK1 · nalaganje</em></li>
+      </ul>
     </div>
-  </div>
-  <div class="st-end"><p>Zgodba se nadaljuje.</p><a class="btn" href="mailto:bor@bordornik.com">Piši mi</a></div>
+    <div class="mod">
+      <div class="mh">// NADGRADNJE</div>
+      <ul class="ups">
+        <li><b>02.2026</b>Osnove digitalnega marketinga</li>
+        <li><b>12.2025</b>Lisac &amp; Lisac: 21 dni prodaje</li>
+        <li><b>08.2025</b>Tečaj umetne inteligence, Vič</li>
+        <li><b>08.2025</b>Poletna šola Pot do uspeha, Soča</li>
+        <li><b>2025</b>Kaligrafija, Ljubljanski grad</li>
+        <li><b>06.2023</b>Vojaško usposabljanje, MORS, Novo mesto</li>
+        <li><b>05.2022</b>Igranje in poučevanje kitare, Ljubljana</li>
+        <li><b>08.2020</b>Podjetniški kamp Lisac za najstnike, Kostel</li>
+      </ul>
+    </div>
+    <div class="mod">
+      <div class="mh">// HOBI</div>
+      <p class="big">Calisthenics</p>
+      <div class="mh">// AKTIVNI PROCESI</div>
+      <ul class="ups">
+        <li><b>RUN</b>VseVen</li>
+        <li><b>RUN</b>Bordo Studio</li>
+        <li><b>RUN</b>Učenje kitare</li>
+        <li><b>RUN</b>Matura</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="st-end"><p>Dnevnik se nadaljuje_</p><a class="btn" href="mailto:bor@bordornik.com">Piši mi</a></div>
 </main>
 
 <footer class="foot"><span>© 2026 Bor Dornik</span><a href="../">bordornik.com</a></footer>

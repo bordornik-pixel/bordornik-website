@@ -1,55 +1,84 @@
-// Zgodba: drevo kot vezje, na glavo. Korenine zgoraj, med branjem raste navzdol,
-// na koncu se odpre krošnja iz čipov. Ko je veja zrasla, po njej tečejo impulzi.
+// Zgodba: vezje ob dnevniku se riše sproti s scrollanjem (nič ne stoji fiksno na zaslonu).
+// Glavna sled teče navzdol s 45° koleni, k vsakemu vnosu gre odcep s pinom, ki zasveti,
+// ko ga sled doseže. Naslovi se "dekodirajo" iz naključnih znakov, ko pridejo na zaslon.
 (() => {
-  const svg = document.getElementById('utree'), wrap = document.getElementById('stwrap');
-  const R = '#ff2a3a', B = '#6b0f1a', W = '#fff';
-  const g = (d, w, a, b, red) =>
-    `<path class="grow${red ? ' red' : ''}" pathLength="1" d="${d}" stroke-width="${w}" data-a="${a}" data-b="${b}"/>` +
-    `<path class="pulse" pathLength="1" d="${d}" data-p="${b}" style="animation-delay:${(a * 7) % 2.4}s"/>`;
-  const chip = (x, y, w, h, a, b, fill) => {
-    const c = Math.min(12, h / 3);
-    let pins = '';
-    for (let px = x + 10; px < x + w - 8; px += 12) pins += `<rect x="${px}" y="${y + h}" width="4" height="8" fill="${W}"/>`;
-    return `<g class="pop" data-a="${a}" data-b="${b}"><polygon points="${x},${y} ${x + w - c},${y} ${x + w},${y + c} ${x + w},${y + h} ${x + c},${y + h} ${x},${y + h - c}" fill="${fill}"/>${pins}<rect x="${x + 8}" y="${y + 8}" width="${w * .4}" height="4" fill="${W}" opacity=".8"/></g>`;
-  };
-  const node = (x, y, s, a, b, c = W) => `<g class="pop" data-a="${a}" data-b="${b}"><rect x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" fill="${c}"/></g>`;
-  let v = '';
-  // korenine (zgoraj, kot sledi na tiskanini)
-  v += g('M300 166V120L250 70V0', 6, 0, .1) + g('M300 166V130L360 70H430L470 30V0', 6, 0, .1)
-     + g('M300 150H200L160 110H80', 3, .02, .12, 1) + g('M300 140H390L420 110H540', 3, .02, .12, 1)
-     + g('M250 70H210L190 50V16', 2, .04, .12) + g('M430 70V40', 2, .05, .12);
-  v += node(80, 110, 10, .1, .12, R) + node(540, 110, 10, .1, .12, R) + node(190, 16, 8, .1, .12) + node(430, 40, 8, .1, .12);
-  // zemlja
-  v += `<rect x="40" y="166" width="520" height="10" fill="${R}"/><rect x="40" y="180" width="520" height="4" fill="${B}"/>`;
-  // deblo: glavno vodilo z dvema vzporednima linijama
-  v += g('M300 184V300L320 320V420L300 440V600', 14, .1, .52)
-     + g('M280 184V300L300 320V420L280 440V600', 3, .12, .52, 1) + g('M320 184V300L340 320V420L320 440V600', 3, .12, .52, 1);
-  // veje
-  v += g('M300 470H230L170 530V600', 8, .45, .62) + g('M300 520H370L430 580V640', 8, .5, .67)
-     + g('M300 600L240 660V700', 6, .58, .74) + g('M300 600L360 660V720', 6, .6, .76)
-     + g('M170 600L120 650V676', 4, .6, .74, 1) + g('M430 640L490 700V712', 4, .64, .78, 1);
-  // poglavja na deblu
-  v += node(300, 250, 16, .2, .24, R) + node(310, 380, 16, .36, .4, R) + node(300, 540, 16, .5, .54, R);
-  // krošnja iz čipov
-  v += chip(70, 676, 110, 56, .76, .86, R) + chip(430, 712, 120, 60, .78, .88, B) + chip(185, 700, 110, 54, .8, .9, B)
-     + chip(310, 720, 120, 58, .82, .92, R) + chip(200, 790, 220, 74, .86, .96, R) + chip(440, 800, 110, 48, .9, .98, B);
-  [[120, 760], [250, 878], [470, 870], [60, 750], [540, 790]].forEach(([x, y], i) => v += node(x, y, 8, .92 + i * .015, .96 + i * .01));
-  svg.innerHTML = v;
-
-  const els = [...svg.querySelectorAll('[data-a]')], pulses = [...svg.querySelectorAll('.pulse')];
-  const cl = x => Math.max(0, Math.min(1, x));
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const upd = () => {
-    const r = wrap.getBoundingClientRect();
-    const p = still ? 1 : cl((innerHeight * .55 - r.top) / (r.height - innerHeight * .9));
-    els.forEach(e => {
-      const a = +e.dataset.a, b = +e.dataset.b, t = cl((p - a) / ((b - a) || 1e-3));
-      if (e.classList.contains('grow')) e.style.strokeDashoffset = 1 - t;
-      else e.style.transform = `scale(${t})`;
+  const sec = document.getElementById('zlog'), svg = document.getElementById('trace');
+  const items = [...sec.querySelectorAll('.log li')];
+  const NS = 'http://www.w3.org/2000/svg';
+  let on = [], pins = [], spark, total = 1, marks = [];
+
+  const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  // dolžina na poti, kjer pot doseže višino y (poti gredo samo navzdol)
+  const atY = (path, y, max) => { let lo = 0, hi = max; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (path.getPointAtLength(m).y < y) lo = m; else hi = m; } return lo; };
+
+  const build = () => {
+    const narrow = innerWidth <= 980;
+    const W = narrow ? 44 : 150, x0 = narrow ? 8 : 24, xb = narrow ? 30 : 110;
+    const sr = sec.getBoundingClientRect();
+    const ys = items.map(li => li.getBoundingClientRect().top - sr.top + (narrow ? 12 : 30));
+    const H = sr.height;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    let d = `M${x0} 0`, x = x0;
+    const branches = [];
+    ys.forEach((y, i) => {
+      const nx = narrow ? x0 : (i % 2 ? x0 + 22 : x0);
+      if (nx !== x) { d += ` V${y - 60} L${nx} ${y - 60 + Math.abs(nx - x)}`; x = nx; }
+      d += ` V${y}`;
+      branches.push(`M${x} ${y} H${xb - 16} L${xb} ${y - 16}`);
     });
-    pulses.forEach(e => { e.style.opacity = p >= +e.dataset.p ? .9 : 0; });
+    d += ` V${H}`;
+    svg.innerHTML = '';
+    [d, ...branches].forEach(p => svg.appendChild(mk('path', { d: p, class: 'tr', 'stroke-width': narrow ? 3 : 4 })));
+    const main = mk('path', { d, class: 'on', 'stroke-width': narrow ? 3 : 4, pathLength: 1 });
+    svg.appendChild(main);
+    on = [main, ...branches.map(p => { const e = mk('path', { d: p, class: 'on', 'stroke-width': 3, pathLength: 1 }); svg.appendChild(e); return e; })];
+    pins = ys.map(y => { const e = mk('rect', { class: 'pin', x: xb - 7, y: y - 23, width: 14, height: 14, transform: `rotate(45 ${xb} ${y - 16})` }); svg.appendChild(e); return e; });
+    spark = mk('rect', { class: 'spark', width: 8, height: 8, x: -4, y: -4 });
+    svg.appendChild(spark);
+    total = main.getTotalLength();
+    marks = ys.map(y => atY(main, y, total));
+    upd();
   };
+
+  const upd = () => {
+    if (!on.length) return;
+    const main = on[0];
+    const len = still ? total : atY(main, innerHeight * 0.62 - sec.getBoundingClientRect().top, total);
+    main.style.strokeDashoffset = 1 - len / total;
+    const p = main.getPointAtLength(len);
+    spark.setAttribute('transform', `translate(${p.x} ${p.y})`);
+    spark.style.display = len <= 0 || len >= total - 1 ? 'none' : '';
+    marks.forEach((m, i) => {
+      const t = Math.max(0, Math.min(1, (len - m) / 60));
+      on[i + 1].style.strokeDashoffset = 1 - t;
+      pins[i].classList.toggle('lit', len >= m);
+      if (len >= m && !items[i].classList.contains('in')) { items[i].classList.add('in'); decode(items[i].querySelector('.dec')); }
+    });
+  };
+
+  // dekodiranje besedila: znaki se naključno menjajo, dokler se ne ustalijo
+  const glyphs = '01<>/\\[]{}#*+=_$%&@';
+  function decode(el) {
+    if (!el || still || el.dataset.done) return;
+    el.dataset.done = 1;
+    const text = el.dataset.text || el.textContent;
+    el.dataset.text = text;
+    let f = 0;
+    const steps = 18;
+    const tick = () => {
+      f++;
+      const fixed = Math.floor(text.length * f / steps);
+      el.innerHTML = [...text].map((c, i) => i < fixed || c === ' ' ? c : `<span class="x">${glyphs[(Math.random() * glyphs.length) | 0]}</span>`).join('');
+      if (f < steps) setTimeout(tick, 45); else el.textContent = text;
+    };
+    tick();
+  }
+
+  document.querySelectorAll('.zg-hero .dec').forEach(decode);
+  if (still) items.forEach(li => li.classList.add('in'));
   addEventListener('scroll', upd, { passive: true });
-  addEventListener('resize', upd);
-  upd();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
+  if (document.fonts) document.fonts.ready.then(build);
+  build();
 })();

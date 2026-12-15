@@ -72,35 +72,14 @@ body.home{--acc:var(--red);--acc2:var(--bordo)}
 .about .stat{margin-top:34px;font:13px var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .about .stat div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #2e2e2e}
 .about .stat dt{color:#777}.about .stat dd{color:var(--white);text-align:right}
-.log{list-style:none;position:relative;padding-left:22px;border-left:2px solid var(--bordo)}
-.log li{position:relative;padding:0 0 22px}
-.log li::before{content:"";position:absolute;left:-29px;top:5px;width:10px;height:10px;background:var(--black);border:2px solid var(--red);transform:rotate(45deg)}
-.log .t{font:13px var(--mono);color:var(--red);letter-spacing:.1em;margin-right:10px}
-.log b{font:700 18px var(--tech);letter-spacing:.08em;color:var(--white)}
-.log p{color:var(--soft);font-size:16px;margin-top:4px;max-width:640px}
-.log a{color:var(--white);border-bottom:1px solid var(--red)}
-.log .err b{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
-.log .key p{color:var(--white);font:700 italic 20px/1.3 var(--tech);border-left:4px solid var(--red);padding-left:14px}
-.log .now::before{background:var(--red)}
-.log .now b::after{content:"_";color:var(--red);margin-left:4px}
-.loadout{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:16px;border-top:1px solid #2a2a2a;padding-top:30px}
-.mod{background:#121212;padding:20px 22px;border-top:3px solid var(--red)}
-.mh{font:13px var(--mono);color:var(--red);letter-spacing:.14em;margin-bottom:14px}
-.mod .mh+*{margin-bottom:0}
-.mod p.big+.mh{margin-top:22px}
-.bars{list-style:none}
-.bars li{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:4px 12px;margin-bottom:12px;font:600 15px var(--tech);text-transform:uppercase}
-.bars i{display:block;height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 11px) 0 0/var(--v) 100% no-repeat,#222}
-.bars em{grid-column:2;font:11px var(--mono);font-style:normal;color:#888;letter-spacing:.1em}
-.ups{list-style:none}
-.ups li{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid #222;color:var(--soft);font-size:15px}
-.ups b{font:13px var(--mono);color:var(--red);min-width:62px;padding-top:2px}
-.mod .big{font:800 italic 40px/1 var(--cond);text-transform:uppercase}
-@media (prefers-reduced-motion:no-preference){
-  .bars .load i{animation:loadbar 2.6s steps(8) infinite alternate}
-  .log .now b::after{animation:holo-blink 1s steps(1) infinite}
-}
-@keyframes loadbar{from{background-size:4% 100%,auto}to{background-size:var(--v) 100%,auto}}
+.sum .hook{font:800 italic clamp(30px,3.6vw,46px)/1 var(--cond);text-transform:uppercase;color:var(--white);border-left:6px solid var(--red);padding-left:18px;margin-bottom:24px}
+.sum p{color:var(--soft);font-size:18px;max-width:680px;margin-bottom:14px}
+.sum a{color:var(--white);border-bottom:2px solid var(--red)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
+.chips li{font:13px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid #3a3a3a;padding:7px 10px;color:var(--soft)}
+.chips li::before{content:"> ";color:var(--red)}
+.sum .more{display:inline-flex;gap:12px;align-items:center;font:700 16px var(--tech);letter-spacing:.12em;text-transform:uppercase;border:0;background:var(--red);padding:15px 22px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.sum .more:hover{background:var(--white);color:var(--black)}
 
 .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:1280px;margin:0 auto;padding:0 var(--pad) 80px}
 .tile{--c:28px;position:relative;height:380px;padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
@@ -133,7 +112,6 @@ body.home{--acc:var(--red);--acc2:var(--bordo)}
   .hero .tag{position:relative;left:0;bottom:auto;width:auto;margin-top:30px}
   .panel-c .inner{grid-template-columns:1fr;gap:28px;padding:28px 22px}
   .panel-c .hd{margin-bottom:0}
-  .loadout{grid-template-columns:1fr}
   .tiles{grid-template-columns:1fr 1fr}
   .tile{height:260px}
   .tile .n{font-size:64px}
