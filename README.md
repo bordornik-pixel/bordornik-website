@@ -30,8 +30,8 @@ Nato odpri http://localhost:8080.
 
 ## Objava
 
-Stran gosti GitHub Pages iz veje `main`. Datoteka `CNAME` vsebuje domeno `bordornik.com`.
-Pri ponudniku domene nastavi DNS:
+Stran gosti GitHub Pages iz veje `main`. Do nastavitve domene je dosegljiva na https://bordornik-pixel.github.io/bordornik-website/.
+Ko želiš preklopiti na bordornik.com, pri ponudniku domene nastavi DNS, nato v GitHubu (Settings → Pages → Custom domain) vpiši `bordornik.com`:
 
 - štiri A zapise za `bordornik.com`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
 - CNAME zapis za `www`: `bordornik-pixel.github.io`
