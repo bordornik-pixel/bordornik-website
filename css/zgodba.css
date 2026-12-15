@@ -53,3 +53,6 @@ body.zgodba{--acc:#ff2a3a;--acc2:var(--bordo);--bg:#060606;--line:#141414}
   .log p{font-size:16px}
   .loadout{grid-template-columns:1fr}
 }
+.mod .big+.big{margin-top:6px}
+.mod .bjj{font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#888;margin-top:4px}
+.mod .bjj+.mh{margin-top:24px}
