@@ -8,14 +8,14 @@ body.studio{--acc:#ff2340;--acc2:var(--bordo);--bg:#000;--line:#0c0c0c;--panel:#
 .sd-head h1{max-width:660px;font:800 italic clamp(50px,6.4vw,86px)/.9 var(--cond);text-transform:uppercase}
 .sd-head .sub{margin-top:20px;max-width:480px}
 .sd-head .hud{position:absolute;right:var(--pad);bottom:18px;display:flex;gap:26px;font:12px var(--mono);letter-spacing:.14em;color:#8d8d8d}
-.scan{position:absolute;left:0;right:0;top:0;height:2px;background:var(--acc);opacity:.35;pointer-events:none}
+
 #space .tw{opacity:.3}
 @media (prefers-reduced-motion:no-preference){
-  .scan{animation:scan 6s linear infinite}
+
   #space .tw{animation:tw 3s steps(2) infinite}
   #space .shoot{animation:shoot 7s linear infinite}
 }
-@keyframes scan{from{transform:translateY(0)}to{transform:translateY(640px)}}
+
 @keyframes tw{50%{opacity:1}}
 @keyframes shoot{0%,82%{transform:translate(0,0);opacity:0}84%{opacity:1}100%{transform:translate(-520px,260px);opacity:0}}
 .deal{max-width:1232px;margin:0 0 0 auto;background:var(--acc);display:flex;align-items:center;gap:32px;padding:18px var(--pad) 18px 28px}
@@ -80,7 +80,7 @@ body.studio{--acc:#ff2340;--acc2:var(--bordo);--bg:#000;--line:#0c0c0c;--panel:#
 .plan.hot .dots li{color:#f1dfe1}
 .plan.hot .dots li::before{background:#fff}
 .more{margin-top:28px}
-.sites{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.sites{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .site{--c:24px;display:flex;flex-direction:column;background:var(--acc2);padding:2px}
 .site img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block}
 .site .meta{flex:1;display:flex;flex-direction:column;gap:8px;padding:20px 22px;background:var(--panel)}
