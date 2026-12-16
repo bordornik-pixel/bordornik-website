@@ -123,3 +123,6 @@ a.cut,.btn{max-width:100%;overflow-wrap:anywhere}
 @supports not (background:color-mix(in srgb,red 50%,blue)){.top{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg),0 1px 0 100vmax var(--acc)}}
 html{scroll-padding-top:90px}
 @media (max-width:980px){.top.open nav{max-height:calc(100vh - 80px);overflow-y:auto}}
+/* robova: animirana vezja (js/sides.js) */
+.cy-side{position:fixed;top:0;z-index:-1;pointer-events:none;display:none;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.cy-side.l{left:0}.cy-side.r{right:0}
