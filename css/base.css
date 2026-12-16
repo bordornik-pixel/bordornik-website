@@ -103,3 +103,17 @@ body.cy{background-color:var(--bg);background-image:linear-gradient(var(--line) 
 .nf h1{font:800 italic 200px/.8 var(--cond);color:var(--acc);text-shadow:8px 0 0 var(--acc2)}
 .nf p{font:18px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .foot .fl{display:flex;gap:22px;flex-wrap:wrap}
+
+/* ---------- prilagajanje vsem zaslonom: nič ne sme čez rob ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{overflow-wrap:break-word}
+.grid2>*,.grid3>*,.grid4>*,.panel-c .inner>*,.tiles>*,.gt-path>*,.story>*,.gigs>*,.tk-hero>*,.talk>*,.pd-hero>*,.reels>*,.single>*,.plans>*,.sites>*,.vv-hero>*,.vv-two>*,.loadout>*,.bars li>*{min-width:0}
+h1,h2,h3{overflow-wrap:break-word;hyphens:manual}
+a.cut,.btn{max-width:100%;overflow-wrap:anywhere}
+@media (max-width:600px){
+  .h-xl{font-size:clamp(44px,19vw,76px)}
+  .sec-h h2,.band h2{font-size:clamp(30px,10vw,44px)}
+  .nf h1{font-size:clamp(110px,42vw,200px)}
+}
