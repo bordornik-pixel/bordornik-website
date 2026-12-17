@@ -1,4 +1,6 @@
-/* Piškotki: Google oznaka (Analytics) se naloži šele, ko obiskovalec klikne »Sprejmi«. */
+/* Piškotki in Google Analytics (Googlov način soglasja v2).
+   Oznaka se naloži takoj. Dokler obiskovalec ne sprejme, Google dobi samo anonimne signale brez piškotkov
+   (iz njih oceni tudi obiske ljudi, ki so piškotke zavrnili). Po kliku »Sprejmi vse« se vklopijo piškotki Analytics. */
 (function(){
   var ID='GTM-PR3R3B2K', KEY='bd-piskotki';
   window.dataLayer=window.dataLayer||[];
@@ -8,13 +10,16 @@
   function get(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
   function set(v){try{localStorage.setItem(KEY,v);}catch(e){}}
 
-  function load(){
-    if(window.__bdTag)return;window.__bdTag=1;
-    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+ID;
-    document.head.appendChild(s);
-    gtag('js',new Date());
-  }
+  var v=get();
+  gtag('consent','default',{
+    analytics_storage: v==='da'?'granted':'denied',
+    ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+    wait_for_update:500
+  });
+  gtag('js',new Date());
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+ID;
+  document.head.appendChild(s);
+
   function wipe(){ /* ob preklicu pobriše piškotke Analytics */
     document.cookie.split(';').forEach(function(c){
       var n=c.split('=')[0].trim();
@@ -25,19 +30,25 @@
       }
     });
   }
+  function choose(x){
+    var was=get();set(x);
+    if(x==='da')gtag('consent','update',{analytics_storage:'granted'});
+    else{gtag('consent','update',{analytics_storage:'denied'});if(was==='da')wipe();}
+    gtag('event','piskotki_'+(x==='da'?'sprejeti':'zavrnjeni'));
+    if(bar){bar.classList.add('out');setTimeout(function(){bar.hidden=true;bar.classList.remove('out');},300);}
+  }
 
   var bar;
   function show(){
     if(bar){bar.hidden=false;return;}
     bar=document.createElement('div');
     bar.className='ck';bar.setAttribute('role','dialog');bar.setAttribute('aria-label','Piškotki');
-    bar.innerHTML='<span class="ck-t"><i aria-hidden="true"></i>Smem šteti obiske z Google Analytics?</span>'+
-      '<span class="ck-b"><button type="button" class="ck-y" data-v="da">Sprejmi</button><button type="button" class="ck-n" data-v="ne">Zavrni</button></span>';
+    bar.innerHTML='<div class="ck-in">'+
+      '<div class="ck-tx"><b>// piškotki</b><p>Z vašim dovoljenjem z Google Analytics štejem obiske, da vem, katere vsebine so vam koristne. Podatkov ne prodajam in ne prikazujem oglasov.</p></div>'+
+      '<div class="ck-b"><button type="button" class="btn ck-y" data-v="da">Sprejmi vse</button><button type="button" class="btn ghost ck-n" data-v="ne">Zavrni</button></div>'+
+      '</div>';
     bar.addEventListener('click',function(e){
-      var v=e.target.getAttribute&&e.target.getAttribute('data-v');if(!v)return;
-      var was=get();set(v);bar.hidden=true;
-      if(v==='da')load();
-      else if(was==='da'){wipe();location.reload();}
+      var x=e.target.getAttribute&&e.target.getAttribute('data-v');if(x)choose(x);
     });
     document.body.appendChild(bar);
   }
@@ -48,9 +59,6 @@
     var a=document.createElement('button');a.type='button';a.className='ck-link';a.textContent='Piškotki';
     a.addEventListener('click',show);f.appendChild(a);
   }
-
-  var v=get();
-  if(v==='da')load();
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
   function init(){footLink();if(!v)show();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

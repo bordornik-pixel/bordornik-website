@@ -148,19 +148,19 @@ html{scroll-padding-top:90px}
 /* robova: animirana vezja (js/sides.js) */
 .cy-side{position:fixed;top:0;z-index:-1;pointer-events:none;display:none;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 .cy-side.l{left:0}.cy-side.r{right:0}
-/* pasica za piškotke (js/consent.js): majhna, v slogu strani */
-.ck{position:fixed;left:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:14px;max-width:calc(100% - 32px);padding:9px 10px 9px 14px;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);border-left:3px solid var(--acc);font:400 12px/1.3 var(--mono);letter-spacing:.06em;color:var(--soft);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);animation:ckIn .4s ease-out both}
+/* pasica za piškotke (js/consent.js): čez celo širino spodaj */
+.ck{position:fixed;left:0;right:0;bottom:0;z-index:70;background:color-mix(in srgb,var(--panel) 96%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:2px solid var(--acc);box-shadow:0 -18px 50px rgba(0,0,0,.55);animation:ckIn .45s cubic-bezier(.2,.8,.2,1) both}
+.ck::before{content:"";position:absolute;left:0;right:0;top:-12px;height:10px;background:repeating-linear-gradient(-55deg,var(--acc) 0 8px,transparent 8px 14px);opacity:.9}
+.ck.out{animation:ckOut .3s ease-in both}
 .ck[hidden]{display:none}
-.ck-t{display:flex;align-items:center;gap:9px}
-.ck-t i{width:7px;height:7px;flex:none;background:var(--acc);transform:rotate(45deg);animation:ckBlink 1.6s steps(2,end) infinite}
-.ck-b{display:flex;gap:6px;flex:none}
-.ck-b button{font:700 11px/1 var(--tech);letter-spacing:.12em;text-transform:uppercase;padding:8px 11px;cursor:pointer;border:1px solid var(--acc);background:transparent;color:var(--white)}
-.ck-b .ck-y{background:var(--acc);color:var(--on)}
-.ck-b button:hover{background:var(--white);border-color:var(--white);color:var(--black)}
-.ck-b .ck-n{border-color:var(--line);color:var(--soft)}
+.ck-in{max-width:1280px;margin:0 auto;padding:22px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:28px}
+.ck-tx b{display:block;font:400 13px/1 var(--mono);letter-spacing:.16em;color:var(--acc);text-transform:uppercase;margin-bottom:8px}
+.ck-tx p{font-size:16px;line-height:1.45;color:var(--white);max-width:640px}
+.ck-b{display:flex;gap:12px;flex:none}
+.ck-b .btn{border:0;cursor:pointer;min-width:170px;text-align:center}
 .ck-link{background:none;border:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
 .ck-link:hover{color:var(--acc)}
-@keyframes ckIn{from{opacity:0;transform:translateY(10px)}}
-@keyframes ckBlink{50%{opacity:.25}}
-@media (max-width:600px){.ck{left:8px;right:8px;bottom:8px;max-width:none;gap:10px;padding:8px 8px 8px 12px;font-size:11px}.ck-b button{padding:8px 9px}}
-@media (prefers-reduced-motion:reduce){.ck,.ck-t i{animation:none}}
+@keyframes ckIn{from{transform:translateY(110%)}}
+@keyframes ckOut{to{transform:translateY(110%)}}
+@media (max-width:760px){.ck-in{flex-direction:column;align-items:stretch;gap:16px;padding:18px var(--pad)}.ck-tx p{font-size:15px}.ck-b .btn{flex:1;min-width:0;padding:15px 10px}}
+@media (prefers-reduced-motion:reduce){.ck,.ck.out{animation:none}}
