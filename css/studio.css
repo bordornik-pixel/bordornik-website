@@ -125,3 +125,8 @@ body.studio{--acc:#ff2340;--acc2:var(--bordo);--bg:#000;--line:#0c0c0c;--panel:#
 .sd-head h1 .holo-in b{text-shadow:none}
 .sd-head h1 .holo-tag{font-size:9px;top:2px;right:6px}
 @media (max-width:600px){.sd-head h1:has(.holo){font-size:clamp(34px,10.4vw,50px)}.sd-head h1 .za{white-space:normal}.sd-head h1 .holo{margin:.12em 0 0}}
+/* beseda v hologramu na isti osnovni črti kot »za« (overflow:hidden bi premaknil poravnavo) */
+.sd-head h1 .holo{overflow:visible}
+.sd-head h1 .holo::before{top:0;bottom:0;height:auto;background:linear-gradient(transparent 40%,rgba(255,255,255,.14) 50%,transparent 60%) 0 0/100% 250% no-repeat;animation:holoScan2 2.6s linear infinite}
+@keyframes holoScan2{from{background-position:0 100%}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.sd-head h1 .holo::before{animation:none;display:none}}
