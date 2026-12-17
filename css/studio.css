@@ -94,3 +94,11 @@ body.studio{--acc:#ff2340;--acc2:var(--bordo);--bg:#000;--line:#0c0c0c;--panel:#
   .plan{padding:26px 20px}
   .plan h3{flex-wrap:wrap;font-size:clamp(26px,8.5vw,34px)}
 }
+/* gumb »Pošlji povpraševanje« pod vsakim paketom */
+.plans .plan{display:flex;flex-direction:column}
+.plan .pcta{margin-top:auto;align-self:flex-start}
+.plan .dots{margin-bottom:28px}
+.plan>.per+.pcta,.plan>.old+.pcta{margin-top:24px}
+.plan.hot .pcta{background:#fff;color:#000}
+.plan.hot .pcta:hover{background:var(--acc);color:#fff}
+.single .r .pcta,.agency .r .pcta{margin-top:16px;white-space:nowrap}
