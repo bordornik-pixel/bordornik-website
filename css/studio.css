@@ -119,8 +119,9 @@ body.studio{--acc:#ff2340;--acc2:var(--bordo);--bg:#000;--line:#0c0c0c;--panel:#
 @keyframes holoOut{0%{opacity:1}30%{opacity:.5;transform:translateX(4px);clip-path:inset(0 0 50% 0)}60%{opacity:.8;transform:translateX(-4px);clip-path:inset(50% 0 0 0)}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.holo::before{animation:none;display:none}.holo-in b.on,.holo-in b.off{animation:none}}
 @media (max-width:600px){.holo{font-size:clamp(26px,8.6vw,38px);padding:14px 16px 10px}}
-/* hologram v isti vrstici kot »za« */
+/* hologram v isti vrstici kot »za«: enaka pisava kot naslov, poravnano na osnovno črto */
 .sd-head h1 .za{white-space:nowrap}
-.sd-head h1 .holo{display:inline-block;vertical-align:.1em;margin:0 0 0 .28em;font-size:.55em;padding:12px 16px 8px}
-.sd-head h1 .holo-tag{font-size:9px}
-@media (max-width:600px){.sd-head h1 .holo{padding:9px 11px 6px;margin-left:.22em}}
+.sd-head h1 .holo{display:inline-block;vertical-align:baseline;margin:0 0 0 .22em;font-size:1em;line-height:.9;padding:.12em .2em .08em}
+.sd-head h1 .holo-in b{text-shadow:none}
+.sd-head h1 .holo-tag{font-size:9px;top:2px;right:6px}
+@media (max-width:600px){.sd-head h1:has(.holo){font-size:clamp(34px,10.4vw,50px)}.sd-head h1 .za{white-space:normal}.sd-head h1 .holo{margin:.12em 0 0}}
