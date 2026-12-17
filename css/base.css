@@ -178,3 +178,5 @@ html{scroll-padding-top:90px}
 /* telefoni: logotip, SL/EN in gumb menija v eni vrstici (napis »Menu« ostane za bralnike zaslona) */
 @media (max-width:480px){.menu-btn{padding:10px 12px}.menu-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.lang{margin-right:8px}}
 @media (max-width:360px){.wm{font-size:18px;gap:8px}.lang{font-size:12px;letter-spacing:.06em}.lang a{padding:6px 5px}}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.dd.shut .dd-menu{display:none!important}
