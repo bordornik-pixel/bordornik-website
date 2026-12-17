@@ -2,7 +2,7 @@
    Oznaka se naloži takoj. Dokler obiskovalec ne sprejme, Google dobi samo anonimne signale brez piškotkov
    (iz njih oceni tudi obiske ljudi, ki so piškotke zavrnili). Po kliku »Sprejmi vse« se vklopijo piškotki Analytics. */
 (function(){
-  var ID='GTM-PR3R3B2K', KEY='bd-piskotki';
+  var ID='G-BM4G5E9YDC', KEY='bd-piskotki';
   window.dataLayer=window.dataLayer||[];
   function gtag(){window.dataLayer.push(arguments);}
   window.gtag=gtag;
@@ -17,7 +17,8 @@
     wait_for_update:500
   });
   gtag('js',new Date());
-  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+ID;
+  gtag('config',ID);
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;
   document.head.appendChild(s);
 
   function wipe(){ /* ob preklicu pobriše piškotke Analytics */
