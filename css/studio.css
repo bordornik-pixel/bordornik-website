@@ -102,3 +102,4 @@ body.studio{--acc:#ff2340;--acc2:var(--bordo);--bg:#000;--line:#0c0c0c;--panel:#
 .plan.hot .pcta{background:#fff;color:#000}
 .plan.hot .pcta:hover{background:var(--acc);color:#fff}
 .single .r .pcta,.agency .r .pcta{margin-top:16px;white-space:nowrap}
+.sd-head .for{margin-top:18px;max-width:560px;font:600 20px/1.35 var(--sans);color:var(--white)}
