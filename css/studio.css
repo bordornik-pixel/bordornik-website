@@ -119,3 +119,8 @@ body.studio{--acc:#ff2340;--acc2:var(--bordo);--bg:#000;--line:#0c0c0c;--panel:#
 @keyframes holoOut{0%{opacity:1}30%{opacity:.5;transform:translateX(4px);clip-path:inset(0 0 50% 0)}60%{opacity:.8;transform:translateX(-4px);clip-path:inset(50% 0 0 0)}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.holo::before{animation:none;display:none}.holo-in b.on,.holo-in b.off{animation:none}}
 @media (max-width:600px){.holo{font-size:clamp(26px,8.6vw,38px);padding:14px 16px 10px}}
+/* hologram v isti vrstici kot »za« */
+.sd-head h1 .za{white-space:nowrap}
+.sd-head h1 .holo{display:inline-block;vertical-align:.1em;margin:0 0 0 .28em;font-size:.55em;padding:12px 16px 8px}
+.sd-head h1 .holo-tag{font-size:9px}
+@media (max-width:600px){.sd-head h1 .holo{padding:9px 11px 6px;margin-left:.22em}}
