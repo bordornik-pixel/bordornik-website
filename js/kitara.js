@@ -33,6 +33,17 @@
     { id: 'r1',    x: 486, y: 290, k: 'Desna veja · 6 mesecev',  t: 'Repertoar',    p: 'Imaš nabor več pesmi. Menjave akordov so tekoče.', m: ['Več pesmi', '6 mesecev'] },
     { id: 'top',   x: 330, y: 112, k: 'Krošnja · 1 leto',        t: 'Samostojnost', p: 'Večina slovenskih komadov ti ne dela težav. Sam se naučiš nove pesmi.', m: ['Brez učitelja', '1 leto'] },
   ];
+  // angleška različica (stran /en/): ista vozlišča, prevedena besedila
+  const EN = (document.documentElement.lang || "").slice(0, 2) === "en";
+  const stepsEn = {
+    root:  { k: "Roots · start",           t: "Trial lesson", p: "A no-strings intro lesson. We go over your goals, I show you the learning system and you try your first two chords.", m: ["45 minutes", "Free"] },
+    trunk: { k: "Trunk · month 1",         t: "First chords", p: "You master the basic chords and the right posture. You start to feel the rhythm.", m: ["4 hours", "1 month"] },
+    l1:    { k: "Left branch · 3 months",  t: "First song",   p: "You confidently play a song at a picnic or in front of friends.", m: ["12 hours", "3 months"] },
+    r1:    { k: "Right branch · 6 months", t: "Repertoire",   p: "You have a set of several songs. Your chord changes are smooth.", m: ["Several songs", "6 months"] },
+    top:   { k: "Treetop · 1 year",        t: "Independence", p: "Most popular songs give you no trouble. You learn new songs on your own.", m: ["No teacher", "1 year"] },
+  };
+  if (EN) steps.forEach(st => Object.assign(st, stepsEn[st.id]));
+  const BOOK = EN ? 'Book a free lesson' : 'Rezerviraj brezplačno uro';
   const tree = document.getElementById('tree'), panel = document.getElementById('panel');
   const cx = 320, cy = 250;
   let v = `<circle cx="${cx}" cy="${cy}" r="250" fill="#140a03"/><circle cx="${cx}" cy="${cy}" r="196" fill="#1d0f04"/><circle cx="${cx}" cy="${cy}" r="140" fill="#2a1505"/>`;
@@ -60,7 +71,7 @@
   const show = id => {
     const l = steps.find(z => z.id === id);
     tree.querySelectorAll('.node').forEach(n => n.classList.toggle('sel', n.dataset.id === id));
-    panel.innerHTML = `<div class="k">${l.k}</div><h3>${l.t}</h3><p>${l.p}</p><div class="meta"><span>${l.m[0]}</span><span>${l.m[1]}</span></div><a class="btn" href="tel:+38670736738">Rezerviraj brezplačno uro</a>`;
+    panel.innerHTML = `<div class="k">${l.k}</div><h3>${l.t}</h3><p>${l.p}</p><div class="meta"><span>${l.m[0]}</span><span>${l.m[1]}</span></div><a class="btn" href="tel:+38670736738">${BOOK}</a>`;
   };
   tree.querySelectorAll('.node').forEach(n => {
     n.addEventListener('click', () => show(n.dataset.id));

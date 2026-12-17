@@ -52,3 +52,5 @@ body.kitara{--acc:#FF9F1C;--acc2:#8a3b00;--bg:#0c0704;--panel:#160d06;--on:#1608
 .gig figcaption span::before{content:"● ";color:#ff2340}
 .gig figcaption a:hover{color:var(--acc)}
 @media (max-width:980px){.gigs{grid-template-columns:1fr}}
+/* angleščina: »Performances« je daljše od »Nastopi«, na ozkih telefonih manjši odmiki */
+@media (max-width:380px){html[lang="en"] .subnav a{padding:10px 12px;letter-spacing:.06em}}

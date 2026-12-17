@@ -39,14 +39,17 @@
     if(bar){bar.classList.add('out');setTimeout(function(){bar.hidden=true;bar.classList.remove('out');},300);}
   }
 
+  var EN=(document.documentElement.lang||"").slice(0,2)==="en";
+  var T=EN?{label:"Cookies",tag:"// cookies",text:"With your permission, I use Google Analytics to count visits, so I know which content is useful to you. I do not sell data and I do not show ads.",yes:"Accept all",no:"Reject"}
+         :{label:"Piškotki",tag:"// piškotki",text:"Z vašim dovoljenjem z Google Analytics štejem obiske, da vem, katere vsebine so vam koristne. Podatkov ne prodajam in ne prikazujem oglasov.",yes:"Sprejmi vse",no:"Zavrni"};
   var bar;
   function show(){
     if(bar){bar.hidden=false;return;}
     bar=document.createElement('div');
-    bar.className='ck';bar.setAttribute('role','dialog');bar.setAttribute('aria-label','Piškotki');
+    bar.className='ck';bar.setAttribute('role','dialog');bar.setAttribute('aria-label',T.label);
     bar.innerHTML='<div class="ck-in">'+
-      '<div class="ck-tx"><b>// piškotki</b><p>Z vašim dovoljenjem z Google Analytics štejem obiske, da vem, katere vsebine so vam koristne. Podatkov ne prodajam in ne prikazujem oglasov.</p></div>'+
-      '<div class="ck-b"><button type="button" class="btn ck-y" data-v="da">Sprejmi vse</button><button type="button" class="btn ghost ck-n" data-v="ne">Zavrni</button></div>'+
+      '<div class="ck-tx"><b>'+T.tag+'</b><p>'+T.text+'</p></div>'+
+      '<div class="ck-b"><button type="button" class="btn ck-y" data-v="da">'+T.yes+'</button><button type="button" class="btn ghost ck-n" data-v="ne">'+T.no+'</button></div>'+
       '</div>';
     bar.addEventListener('click',function(e){
       var x=e.target.getAttribute&&e.target.getAttribute('data-v');if(x)choose(x);
@@ -57,7 +60,7 @@
   /* povezava v nogi za spremembo odločitve */
   function footLink(){
     var f=document.querySelector('.foot');if(!f)return;
-    var a=document.createElement('button');a.type='button';a.className='ck-link';a.textContent='Piškotki';
+    var a=document.createElement('button');a.type='button';a.className='ck-link';a.textContent=T.label;
     a.addEventListener('click',show);f.appendChild(a);
   }
   function init(){footLink();if(!v)show();}

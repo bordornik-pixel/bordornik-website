@@ -164,3 +164,17 @@ html{scroll-padding-top:90px}
 @keyframes ckOut{to{transform:translateY(110%)}}
 @media (max-width:760px){.ck-in{flex-direction:column;align-items:stretch;gap:16px;padding:18px var(--pad)}.ck-tx p{font-size:15px}.ck-b .btn{flex:1;min-width:0;padding:15px 10px}}
 @media (prefers-reduced-motion:reduce){.ck,.ck.out{animation:none}}
+/* preklop jezika SL / EN */
+.lang{display:flex;align-items:center;gap:2px;font:700 13px/1 var(--tech);letter-spacing:.12em;order:3}
+.lang a{padding:7px 8px;border:1px solid transparent;color:var(--soft)}
+.lang a[aria-current]{color:var(--on);background:var(--acc)}
+.lang a:not([aria-current]):hover{color:var(--acc);border-color:var(--acc)}
+.top nav{order:2}
+@media (max-width:980px){.lang{order:1;margin-left:auto;margin-right:12px}.menu-btn{order:2}.top nav{order:3}}
+
+/* glava med 981 in 1280 px: 6 povezav + preklop SL/EN v eni vrstici */
+@media (min-width:981px) and (max-width:1280px){.top{gap:16px}.top nav{gap:14px;font-size:13px;letter-spacing:.03em}.top nav a::before{margin-right:4px}.lang a{padding:6px 7px}}
+@media (min-width:981px) and (max-width:1120px){.top{gap:12px}.wm{font-size:18px}.top nav{gap:11px;font-size:12px;letter-spacing:.02em}.top nav a::before{margin-right:3px}.lang{font-size:12px;letter-spacing:.06em}.lang a{padding:6px 5px}}
+/* telefoni: logotip, SL/EN in gumb menija v eni vrstici (napis »Menu« ostane za bralnike zaslona) */
+@media (max-width:480px){.menu-btn{padding:10px 12px}.menu-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.lang{margin-right:8px}}
+@media (max-width:360px){.wm{font-size:18px;gap:8px}.lang{font-size:12px;letter-spacing:.06em}.lang a{padding:6px 5px}}
