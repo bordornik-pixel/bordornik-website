@@ -102,4 +102,20 @@ body.studio{--acc:#ff2340;--acc2:var(--bordo);--bg:#000;--line:#0c0c0c;--panel:#
 .plan.hot .pcta{background:#fff;color:#000}
 .plan.hot .pcta:hover{background:var(--acc);color:#fff}
 .single .r .pcta,.agency .r .pcta{margin-top:16px;white-space:nowrap}
-.sd-head .for{margin-top:18px;max-width:560px;font:600 20px/1.35 var(--sans);color:var(--white)}
+/* hologramski okvirček s ciljnimi skupinami (spletne strani) */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.holo{position:relative;display:block;width:max-content;max-width:100%;margin-top:18px;padding:16px 22px 12px;font-size:clamp(30px,4.2vw,54px);line-height:1;color:#fff;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 4px),linear-gradient(135deg,color-mix(in srgb,var(--acc) 26%,transparent),color-mix(in srgb,var(--acc) 6%,transparent));
+  border:2px solid var(--acc);box-shadow:0 0 22px color-mix(in srgb,var(--acc) 45%,transparent),inset 0 0 18px color-mix(in srgb,var(--acc) 30%,transparent);overflow:hidden}
+.holo::before{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:linear-gradient(transparent,rgba(255,255,255,.14),transparent);animation:holoScan 2.6s linear infinite;pointer-events:none}
+.holo::after{content:"";position:absolute;inset:4px;border:1px dashed color-mix(in srgb,var(--acc) 55%,transparent);pointer-events:none}
+.holo-tag{position:absolute;top:3px;right:8px;font:400 10px/1 var(--mono);letter-spacing:.18em;color:var(--acc);text-transform:lowercase}
+.holo-in{display:grid}
+.holo-in b{grid-area:1/1;font-weight:inherit;white-space:nowrap;opacity:0;text-shadow:-2px 0 rgba(40,240,255,.75),2px 0 color-mix(in srgb,var(--acc) 90%,transparent),0 0 14px rgba(255,255,255,.35)}
+.holo-in b.on{opacity:1;animation:holoIn .3s steps(1,end)}
+.holo-in b.off{animation:holoOut .18s steps(1,end)}
+@keyframes holoScan{to{top:110%}}
+@keyframes holoIn{0%{opacity:0}10%{opacity:1;transform:translateX(-6px);clip-path:inset(0 0 55% 0)}22%{opacity:.2}34%{opacity:1;transform:translateX(5px);clip-path:inset(40% 0 0 0)}48%{opacity:.6;transform:none;clip-path:none}60%{opacity:1}}
+@keyframes holoOut{0%{opacity:1}30%{opacity:.5;transform:translateX(4px);clip-path:inset(0 0 50% 0)}60%{opacity:.8;transform:translateX(-4px);clip-path:inset(50% 0 0 0)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.holo::before{animation:none;display:none}.holo-in b.on,.holo-in b.off{animation:none}}
+@media (max-width:600px){.holo{font-size:clamp(26px,8.6vw,38px);padding:14px 16px 10px}}

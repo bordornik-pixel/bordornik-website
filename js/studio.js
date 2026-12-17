@@ -49,3 +49,15 @@
     document.querySelectorAll('[data-reg]').forEach(e => { e.textContent = e.dataset.reg; });
   }
 })();
+
+/* Hologram: menjava ciljnih skupin v okvirčku pod naslovom */
+(function(){
+  var box=document.querySelector('.holo-in');if(!box)return;
+  var it=box.querySelectorAll('b'),i=0,slow=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setInterval(function(){
+    var a=it[i];i=(i+1)%it.length;var b=it[i];
+    a.classList.remove('on');a.classList.add('off');
+    setTimeout(function(){a.classList.remove('off');},180);
+    b.classList.add('on');
+  },slow?2000:700);
+})();
