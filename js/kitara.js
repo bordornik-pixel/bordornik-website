@@ -79,3 +79,12 @@
   });
   show('root');
 })();
+
+/* izjave: razpri ob kliku, najprej 3, nato vse */
+(() => {
+  const d = document.querySelector('.rev');
+  if (!d) return;
+  d.querySelector('.rev-more').addEventListener('click', () => d.classList.add('all'));
+  const openIf = () => { if (location.hash === '#izjave') { d.open = true; } };
+  openIf(); addEventListener('hashchange', openIf);
+})();
