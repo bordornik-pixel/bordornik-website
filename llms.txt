@@ -1,12 +1,13 @@
 # Bor Dornik
 
-> Bor Dornik je predavatelj, prodajalec in AI strokovnjak iz Ljubljane. Poučuje kitaro za začetnike v Ljubljani (tudi na domu), izdeluje kratke animirane videe in spletne strani (Bordo Studio) ter pospešuje prodajo za podjetja. Stran je v slovenščini in angleščini (/en/).
+> Bor Dornik je predavatelj, prodajalec in AI strokovnjak iz Ljubljane. Poučuje kitaro za začetnike na domu v Ljubljani, izdeluje kratke animirane videe in spletne strani (Bordo Studio) ter pospešuje prodajo za podjetja. Stran je v slovenščini in angleščini (/en/).
 
 ## Učenje kitare v Ljubljani
 
 - [Učenje kitare za začetnike v Ljubljani](https://bordornik.com/kitara/): individualne ure kitare za popolne začetnike, otroke in odrasle (7 do 80 let).
-  - Kje: Ljubljana in okolica. Učenje kitare na domu v soseskah Jarše, Moste, Bežigrad, Kodeljevo, Štepanjsko naselje in Savsko naselje; drugje po telefonskem dogovoru.
-  - Cene: prva (testna) ura brezplačno; individualna ura 25 € / 45 min; mesečni paket 90 € (4 × 45 min); 3-mesečni paket 250 € (12 ur).
+  - Kje: vse ure potekajo na domu učenca v Ljubljani (center, Poljane, Jarše, Moste, Bežigrad, Kodeljevo, Štepanjsko naselje, Savsko naselje); drugje po telefonskem dogovoru. Prihod je vključen v ceno.
+  - Cene v slovenščini: prva (testna) ura brezplačno; ura 30 € / 45 min; mesečni paket 110 € (4 × 45 min); 3-mesečni paket 300 € (12 ur); paket za sorojence 50 € na obisk (2 × 45 min).
+  - Cene v angleščini: ura 35 € / 45 min; mesečni paket 125 €; 3-mesečni paket 350 €; paket za sorojence 60 € na obisk.
   - Napredek: osnovni akordi v 1 mesecu, prva pesem v 3 mesecih, več pesmi v 6 mesecih, samostojno igranje v 1 letu.
   - Jezik pouka: slovenščina ali angleščina (primerno za tujce in expate v Ljubljani).
   - Prijava: telefon 070 736 738 (+386 70 736 738).
@@ -27,5 +28,5 @@
 
 ## English
 
-- [Guitar lessons in Ljubljana in English](https://bordornik.com/en/kitara/): one-on-one lessons taught in English for beginners, expats and foreigners, kids and adults (7 to 80). Also at home in Jarše, Moste, Bežigrad, Kodeljevo, Štepanjsko naselje and Savsko naselje. First lesson free, 25 € / 45 min, 90 € / month (4 lessons), 250 € / 12 lessons. Phone +386 70 736 738.
+- [Guitar lessons in Ljubljana in English](https://bordornik.com/en/kitara/): one-on-one lessons taught in English for beginners, expats and foreigners, kids and adults (7 to 80). All lessons at the student's home in Ljubljana: the Center, Poljane, Jarše, Moste, Bežigrad, Kodeljevo, Štepanjsko naselje and Savsko naselje. First lesson free. In English: 35 € / 45 min, 125 € / month (4 lessons), 350 € / 12 lessons, siblings 60 € per visit. In Slovenian: 30 €, 110 €, 300 €, siblings 50 €. Phone +386 70 736 738.
 - [Bordo Studio: animated videos and websites](https://bordornik.com/en/studio/)
