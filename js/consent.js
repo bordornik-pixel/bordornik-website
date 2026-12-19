@@ -42,6 +42,9 @@
   var EN=(document.documentElement.lang||"").slice(0,2)==="en";
   var T=EN?{label:"Cookies",tag:"// cookies",text:"With your permission, I use Google Analytics to count visits, so I know which content is useful to you. I do not sell data and I do not show ads.",yes:"Accept all",no:"Reject"}
          :{label:"Piškotki",tag:"// piškotki",text:"Z vašim dovoljenjem z Google Analytics štejem obiske, da vem, katere vsebine so vam koristne. Podatkov ne prodajam in ne prikazujem oglasov.",yes:"Sprejmi vse",no:"Zavrni"};
+  var X={ru:{"label":"Файлы cookie","tag":"// cookies","text":"С вашего разрешения я считаю посещения с помощью Google Analytics, чтобы понимать, какие материалы вам полезны. Я не продаю данные и не показываю рекламу.","yes":"Принять все","no":"Отклонить"},
+         uk:{"label":"Файли cookie","tag":"// cookies","text":"З вашого дозволу я рахую відвідування за допомогою Google Analytics, щоб розуміти, які матеріали вам корисні. Я не продаю дані й не показую реклами.","yes":"Прийняти всі","no":"Відхилити"}};
+  T=X[(document.documentElement.lang||"").slice(0,2)]||T;
   var bar;
   function show(){
     if(bar){bar.hidden=false;return;}
